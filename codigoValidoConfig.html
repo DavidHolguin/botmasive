@@ -1,0 +1,2085 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+        <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
+
+        
+
+
+
+    
+        
+        <style>
+
+        body {
+            padding: 0px !important;
+        }
+            
+            .headerApp {
+                display: flex;
+                height:35px;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.1) !important;
+                font-family: "Poppins", sans-serif;
+            } 
+            .bodyApp {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                font-family: "Poppins", sans-serif;
+                background-color: #fff;
+                justify-content: flex-end;
+                margin: 0;
+                padding: 0;
+                height: 100%;
+            }
+        
+            .loaderActivate{
+                display: flex;
+                width: 100%;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                
+            }
+            .inputApp input {
+                border: solid 1px #5555;
+                padding: 11px;
+                border-radius: 50px;
+                display: flex;
+                text-align: center;
+                justify-content: center;
+                margin-bottom: 5px;
+            }
+            .loaderActivate button {
+                background-color: #06c16a;
+                color: #fff;
+                border: none;
+                padding: 6px;
+                border-radius: 50px;
+                font-size: 16px;
+                font-weight: 600;
+                width: 80%;
+                
+            }
+            
+            #footer-bottom {
+                box-shadow: inset 0 10px 10px rgba(0, 0, 0, 0.1) !important;
+            }
+            
+            #wifi-loader {
+            --background: #06c16a;
+            --front-color: #06c16a;
+            --back-color: #c8f4dc;
+            --text-color: #6dd9a5;
+            width: 64px;
+            height: 64px;
+            border-radius: 50px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 20px;
+
+            }
+
+            #wifi-loader svg {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            }
+
+            #wifi-loader svg circle {
+            position: absolute;
+            fill: none;
+            stroke-width: 6px;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transform: rotate(-100deg);
+            transform-origin: center;
+            }
+
+            #wifi-loader svg circle.back {
+            stroke: var(--back-color);
+            }
+
+            #wifi-loader svg circle.front {
+            stroke: var(--front-color);
+            }
+
+            #wifi-loader svg.circle-outer {
+            height: 120px;
+            width: 120px;
+            }
+
+            #wifi-loader svg.circle-outer circle {
+            stroke-dasharray: 62.75 188.25;
+            }
+
+            #wifi-loader svg.circle-outer circle.back {
+            animation: circle-outer135 1.8s ease infinite 0.3s;
+            }
+
+            #wifi-loader svg.circle-outer circle.front {
+            animation: circle-outer135 1.8s ease infinite 0.15s;
+            }
+
+            #wifi-loader svg.circle-middle {
+            height: 83px;
+            width: 83px;
+            }
+
+            #wifi-loader svg.circle-middle circle {
+            stroke-dasharray: 42.5 127.5;
+            }
+
+            #wifi-loader svg.circle-middle circle.back {
+            animation: circle-middle6123 1.8s ease infinite 0.25s;
+            }
+
+            #wifi-loader svg.circle-middle circle.front {
+            animation: circle-middle6123 1.8s ease infinite 0.1s;
+            }
+
+            #wifi-loader svg.circle-inner {
+            height: 54px;
+            width: 54px;
+            }
+
+            #wifi-loader svg.circle-inner circle {
+            stroke-dasharray: 22 66;
+            }
+
+            #wifi-loader svg.circle-inner circle.back {
+            animation: circle-inner162 1.8s ease infinite 0.2s;
+            }
+
+            #wifi-loader svg.circle-inner circle.front {
+            animation: circle-inner162 1.8s ease infinite 0.05s;
+            }
+
+            #wifi-loader .text {
+            position: absolute;
+            bottom: -40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 16px;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.2px;
+            }
+
+            #wifi-loader .text::before,
+            #wifi-loader .text::after {
+            content: attr(data-text);
+            }
+
+            #wifi-loader .text::before {
+            color: var(--text-color);
+            }
+
+            #wifi-loader .text::after {
+            color: var(--front-color);
+            animation: text-animation76 3.6s ease infinite;
+            position: absolute;
+            left: 0;
+            }
+
+            @keyframes circle-outer135 {
+            0% {
+                stroke-dashoffset: 25;
+            }
+
+            25% {
+                stroke-dashoffset: 0;
+            }
+
+            65% {
+                stroke-dashoffset: 301;
+            }
+
+            80% {
+                stroke-dashoffset: 276;
+            }
+
+            100% {
+                stroke-dashoffset: 276;
+            }
+            }
+
+            @keyframes circle-middle6123 {
+            0% {
+                stroke-dashoffset: 17;
+            }
+
+            25% {
+                stroke-dashoffset: 0;
+            }
+
+            65% {
+                stroke-dashoffset: 204;
+            }
+
+            80% {
+                stroke-dashoffset: 187;
+            }
+
+            100% {
+                stroke-dashoffset: 187;
+            }
+            }
+
+            @keyframes circle-inner162 {
+            0% {
+                stroke-dashoffset: 9;
+            }
+
+            25% {
+                stroke-dashoffset: 0;
+            }
+
+            65% {
+                stroke-dashoffset: 106;
+            }
+
+            80% {
+                stroke-dashoffset: 97;
+            }
+
+            100% {
+                stroke-dashoffset: 97;
+            }
+            }
+
+            @keyframes text-animation76 {
+            0% {
+                clip-path: inset(0 100% 0 0);
+            }
+
+            50% {
+                clip-path: inset(0);
+            }
+
+            100% {
+                clip-path: inset(0 0 0 100%);
+            }
+            }
+
+                
+                .inputApp p {
+                    font-size: 15px;
+                }
+                .contentActivateButton {
+                    display: flex;
+                    flex-direction: column;
+                    width: 80%;
+                    padding: 0px 25px;
+                }
+
+                .button {
+                width: 110px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 10px;
+                background-color: #06c16a;
+                border-radius: 30px;
+                color: rgb(255, 255, 255);
+                font-weight: 600;
+                border: none;
+                position: relative;
+                cursor: pointer;
+                transition-duration: .2s;
+                box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.116);
+                padding-left: 8px;
+                transition-duration: .5s;
+            }
+
+            .svgIcon {
+                height: 25px;
+                transition-duration: 1.5s;
+            }
+
+            .bell path {
+                fill: rgb(19, 19, 19);
+            }
+
+            .button:hover {
+                background-color: #06c16a;
+                transition-duration: .5s;
+            }
+
+            .button:active {
+                transform: scale(0.97);
+                transition-duration: .2s;
+            }
+
+            .button:hover .svgIcon {
+                transform: rotate(250deg);
+                transition-duration: 1.5s;
+            }
+
+            .btn-shine {
+                    
+                position: absolute;
+                
+                left: 50%;
+                transform: translate(-50%, -50%);
+                padding: 12px 48px;
+                color: #fff;
+                background: linear-gradient(to right, #9f9f9f 0, #fff 10%, #868686 20%);
+                background-position: 0;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                animation: shine 3s infinite linear;
+                animation-fill-mode: forwards;
+                -webkit-text-size-adjust: none;
+                font-weight: 600;
+                font-size: 16px;
+                text-decoration: none;
+
+                white-space: nowrap;
+                font-family: "Poppins", sans-serif;
+                margin: 0;
+            }
+
+            @-moz-keyframes shine {
+                0% {
+                background-position: 0;
+                }
+                60% {
+                background-position: 180px;
+                }
+                100% {
+                background-position: 180px;
+                }
+            }
+            @-webkit-keyframes shine {
+                0% {
+                background-position: 0;
+                }
+                60% {
+                background-position: 180px;
+                }
+                100% {
+                background-position: 180px;
+                }
+            }
+            @-o-keyframes shine {
+                0% {
+                background-position: 0;
+                }
+                60% {
+                background-position: 180px;
+                }
+                100% {
+                background-position: 180px;
+                }
+            }
+            @keyframes shine {
+                0% {
+                background-position: 0;
+                }
+                60% {
+                background-position: 180px;
+                }
+                100% {
+                background-position: 180px;
+                }
+            }
+            
+            .buttonActivate {
+                background-color: #06c16a;
+                color: #fff;
+                border: none;
+                padding: 6px;
+                border-radius: 50px;
+                font-size: 16px;
+                font-weight: 600;
+                margin-bottom: 15px;
+                width: 100%;
+                line-height: 40px;
+            }
+            .inputAppActivateCode {
+            border: solid 1px #06c16a85;
+            padding: 20px;
+            border-radius: 50px;
+            display: flex;
+            text-align: center;
+            justify-content: center;
+            box-shadow: inset 0 10px 10px rgba(0, 0, 0, 0.1) !important;
+            margin-bottom: 8px;
+            background-color: #fff;
+            width: 100%;
+            
+            }
+            .loaderActivate,
+            .contentActivateButton {
+                display: flex; 
+                width: 100%;
+                align-items: center;
+            }
+
+            .loaderActivate {
+                display: none; /* Ocultar loaderActivate por defecto */
+            }
+            .checkboxContent{
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 7px;
+            flex: 1;
+            }
+            /* To hide the checkbox */
+            #checkboxInput {
+            display: none;
+            }
+
+            .toggleSwitch {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 50px;
+            height: 30px;
+            background-color: rgb(82, 82, 82);
+            border-radius: 20px;
+            cursor: pointer;
+            transition-duration: .2s;
+            }
+
+            .toggleSwitch::after {
+            content: "";
+            position: absolute;
+            height: 20px;
+            width: 20px;
+            left: 5px;
+            background-color: transparent;
+            border-radius: 50%;
+            transition-duration: .2s;
+            box-shadow: 5px 2px 7px rgba(8, 8, 8, 0.26);
+            border: 5px solid white;
+
+            }
+
+            #checkboxInput:checked+.toggleSwitch::after {
+            transform: translateX(100%);
+            transition-duration: .2s;
+            background-color: white;
+            }
+            /* Switch background change */
+            #checkboxInput:checked+.toggleSwitch {
+            background-color:#06c16a;
+            transition-duration: .2s;
+            }
+            .checkboxContent p {
+            margin: 0%;
+            padding: 0%;
+            color:#06c16a;
+            font-weight: 600;
+            font-size: 16px;
+            }
+            .buttonForm{
+            background-color: #06c16a !important;
+                color: #fff !important;
+                border: none !important;
+                padding: 10px !important;
+                border-radius: 50px !important;
+                font-size: 16px !important;
+                font-weight: 600 !important;
+                margin-bottom: 15px !important;
+                width: 100% !important;
+                letter-spacing:0px !important;
+                margin-bottom: 10px !important;
+                line-height: 26px !important;
+            } 
+            .inputVerificator {
+            border-radius: 50px !important;
+            padding: 10px !important;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            border: #06c16a solid 1px;
+            font-size: 14px;
+            box-shadow: inset 0 10px 10px rgba(0, 0, 0, 0.1) !important;
+            }
+            .botonera {
+                display:flex;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+                flex-direction: row-reverse;
+                width: 100%;
+                
+
+
+            }
+            .botonera2 {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+                flex-direction: row-reverse;
+                width: 100%;
+                
+
+
+            }
+            .buttonConfig {
+                border:solid 2px #ff3008  ;
+                background-color: #fff !important ;
+                padding: 6px !important ;
+                backdrop-filter: blur(20px) !important ;
+                background: rgb(0 0 0 / 0%) !important ;
+                width: 60px !important ;
+                border-radius: 50px !important ;
+                font-size: 16px !important ;
+                font-weight: 600 !important ;
+                margin-bottom: 15px !important ;
+                line-height: 40px !important ;
+                height: 52px !important ;
+                display: flex !important ;
+                align-items: center !important ;
+                justify-content: center !important ;
+            }
+            .buttonConfig2{
+            border:solid 2px #06c16a !important ;
+                background-color: #fff !important ;
+                padding: 6px !important ;
+                backdrop-filter: blur(20px) !important ;
+                background: rgb(0 0 0 / 0%) !important ;
+                width: 40px !important ;
+                border-radius: 50px !important ;
+                font-size: 16px !important ;
+                font-weight: 600 !important ;
+                margin-bottom: 15px !important ;
+                line-height: 40px !important ;
+                height: 40px !important ;
+                display: flex !important ;
+                align-items: center !important ;
+                justify-content: center !important ;
+                margin: 40px 0px 0px 0px !important;
+            }
+            .buttonConfig:hover {
+                background-color: #fff !important;
+            }
+            .popup-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0,0,0,0.5);
+                z-index: 999;
+            }
+            .popup {
+                display: none;
+                position: fixed;
+                top: 50%;
+                left: 63%;
+                transform: translate(-50%, -50%);
+                width: 75%;
+                height: 100%;
+                background-color: white;
+                border: 1px solid #ccc;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+                z-index: 99999;
+                overflow-y: auto;
+            }
+            .popup-header {
+                background-color: #333;
+                padding: 15px 10px;
+                text-align: center;
+                position: relative;
+                display: flex;
+                gap: 10px;
+                flex-direction: column;
+            }
+            .popup-header p {
+                color: #fff;
+                font-size: 17px;
+                line-height: 19px;
+                margin: 0px
+            }
+            .popup-header h2 {
+                font-size: 25px;
+                line-height: 27px;
+                margin: 0;
+                color: #fff;
+            }
+            .popup-body {
+                padding: 40px 20px 20px;
+            }
+            .popup-footer {
+                padding: 10px;
+                text-align: center;
+                bottom: 50px;
+                position: fixed;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+            }
+            .popup-footer p {
+                font-size: 12px;
+                line-height: 14px;
+                margin: 0;
+            }
+            .slider-container {
+                margin-bottom: 20px;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+            .notificationSettings {
+                position: fixed;
+                top: -57px;
+                left: 0;
+                right: 0;
+                background-color: #ff3008;
+                color: white;
+                text-align: center;
+                padding: 15px;
+                transition: top 0.5s ease;
+                z-index: 9999999999999999999;
+                cursor: grab;
+            }
+            .notificationSettings.show {
+                top: 0;
+            }
+            .close-btn {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                cursor: pointer;
+                font-size: 20px;
+            }
+            .buttonUpdate {
+                padding: 6px 19px;
+                width: 100%;
+                background-color: #ff3008;
+                color: white;
+                border: none;
+                cursor: pointer;
+                border-radius: 50px;
+
+            }
+            .containerBarraDeslizante {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .containerBarraDeslizante input {
+                width: 90%;
+            }
+            .custom-range {
+                -webkit-appearance: none;
+                height: 8px;
+                border-radius: 5px;
+                background: #d3d3d3;
+                box-shadow: inset 0 1px 2px 0 rgba(60, 64, 67, .3), inset 0 2px 6px 2px rgba(60, 64, 67, .15);
+                outline: none;
+            }
+
+            .custom-range::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 25px;
+                height: 25px;
+                border-radius: 50%; 
+                background: #06c16a;
+                cursor: pointer;
+            }
+
+            .custom-range::-moz-range-thumb {
+                width: 25px;
+                height: 25px;
+                border-radius: 50%;
+                background: #06c16a;
+                cursor: pointer;
+            }
+            .notification {
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            top: 59px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #22323f;
+            color: white;
+            width: 95%;
+            height: 182px;
+            border-radius: 18px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+            z-index: 9999;  
+        }
+
+                .notification-content {
+                    display: flex;
+                    flex-direction: column;
+                    padding: 15px;
+                }
+
+                .flight-info {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+        
+                    flex-direction: column;
+                }
+
+                .airline {
+                    font-weight: bold;
+            
+                }
+
+                .route {
+                    display: flex;
+                    font-size: 14px;
+                    flex-direction: column;
+                    line-height: 16px;
+                }
+
+                .departure {
+                    color: #06c16a;
+                }
+
+                .gate-info {
+                    background-color: #0c2030;
+                    color: #06c16a;
+                    padding: 15px;
+                    border-radius: 0px 0px 18px 18px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    position: relative;
+                    bottom: 0px;
+                    font-size: 15px;
+                    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+                    font-weight: 500;
+                    line-height: 17px;
+                }
+
+                .gate {
+                font-weight: bold;
+                background-color: #ffffff;
+                color: #0c2030;
+                width: 109px;
+                font-size: 12px;
+                padding: 5px 7px 5px 0px;
+                border-radius: 50px;
+                gap: 4px;
+                line-height: 16px;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: inset 0 1px 2px 0 rgba(60, 64, 67, .3), inset 0 2px 6px 2px rgba(60, 64, 67, .15);
+
+            }
+                
+
+
+                .hidden {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+                pointer-events: none;
+                }
+                .flight-infoTitle {
+                    display: flex;
+                    width: 100%;
+                    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+                    justify-content: space-between;
+
+                    
+                }
+                .containtCoordenadas {
+                    display: flex;
+                    flex-direction: column;
+                    font-size: 14px;
+                    align-items: flex-end;
+                    line-height: 16px;
+                }
+                .botoneraPush {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 20px;
+                    position: fixed;
+                    bottom: 20px;
+                }
+                .iconActive {
+                    
+                background-color: #d22d0f00;
+                border-radius: 50px;
+                width: 20px;
+                border: solid 1px #06c16a;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 1px 2px 0 rgba(60, 64, 67, .3), 0 2px 6px 2px rgba(60, 64, 67, .15);
+                transform-origin: center center;
+                
+                }
+                @keyframes spin {
+                    from {
+                        transform: rotate(0deg);
+                    }
+                    to {
+                        transform: rotate(360deg);
+                    }
+                }
+
+                .iconActive svg {
+                        animation: spin var(--spin-duration, 2s) linear infinite;
+                    }
+                .speed-controls {
+                    display: flex;
+                    gap: 5px;
+                    margin-left: 10px;
+                }
+
+                .speed-button {
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                border: none;
+                background-color: #06c16a;
+                color: #0c2030;
+                font-weight: bold;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 16px;
+                line-height: 18px;
+                padding: 0;
+                }
+
+                
+                .moventMenu {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 5px;
+                    flex-direction: row-reverse;
+                }
+                .contadorVelocidad {
+                font-size: 18px;
+                font-weight: bold;
+                line-height: 24px;
+                color: #ffffff;
+                display: flex;
+                align-items: flex-end;
+                justify-content: center;
+                flex-direction: column;
+                }
+
+                #velocidad {
+                display: inline-block;
+                min-width: 50px;
+                text-align: right;
+                font-size: 33px;
+                transition: all 0.3s ease;
+                }
+
+                @keyframes pulse {
+                    0% { transform: scale(1); }
+                    50% { transform: scale(1.1); }
+                    100% { transform: scale(1); }
+                }
+
+                .velocidad-change {
+                    animation: pulse 0.5s ease-in-out;
+                }
+                .calaveraPush {
+                    
+                background-color: #ffffff;
+                color: #06c16a;
+                border: solid 1px;
+                box-shadow: inset 0 1px 2px 0 rgba(60, 64, 67, .3), inset 0 2px 6px 2px rgba(60, 64, 67, .15);
+                border-radius: 50px;
+                display: flex;
+                justify-content: center;
+                width: 27px;
+                height: 27px;
+                font-size: 14px;
+                line-height: 16px;
+                margin: 0px !important;
+                padding: 0px;
+                align-items: center;
+            
+                }
+                .versionPush{
+                    background-color: #fff;
+                    color: #06c16a;
+                    box-shadow: inset 0 1px 2px 0 rgba(60, 64, 67, .3), inset 0 2px 6px 2px rgba(60, 64, 67, .15);
+                
+
+                    padding: 5px 11px;
+                    border-radius: 50px;
+                    line-height: 16px;
+                    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+                    display: flex;
+                    align-items: center;
+                    font-weight: 700;
+                    justify-content: center;
+                }
+                .headerPush {
+                    width: 100%;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 20px;
+                }
+                .logoCalabera {
+                    display: flex;
+                    gap: 5px;
+                }
+
+        
+        
+        
+
+
+
+                .text-shinee {
+                background: linear-gradient(to right, 
+                    #06a159 0%, 
+                    #4dff8e 20%, 
+                    #808080 40%, 
+                    #4dff8e 60%, 
+                    #06a159 80%);
+                background-size: 200% auto;
+                color: #000;
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                animation: shinee 1.5s linear infinite;
+                text-shadow: 0 0 10px rgba(255,255,255,0.3);
+            }
+            
+            @keyframes shinee {
+                to {
+                    background-position: 200% center;
+                }
+            }
+
+            /* Estilos para el diseño de dos columnas */
+            .loader-columns {
+                display: flex;
+                width: 100%;
+                justify-content: space-between;
+                
+                padding: 10px;
+            }
+
+            .metrics-column {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 5px;
+            }
+
+            .animation-column {
+                flex: 1;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .metric {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .metric-name {
+                font-size: 14px;
+                line-height: 14px;
+                color: #585858;
+                font-weight: 500;
+            }
+
+            .metric-value {
+                font-size: 16px;
+                line-height: 18px;
+                color: #06c16a;
+                font-weight: 600;
+            }
+
+            .recommended-command {
+                width: 80%;
+                margin: 0 auto 15px;
+                display: flex;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .command-label {
+                font-size: 12px;
+                color: #555;
+            }
+
+            .command-value {
+                font-size: 16px;
+                color: #06c16a;
+                font-weight: 600;
+                line-height: 18px;
+            }
+
+            .premium-text {
+                position: absolute;
+                font-size: 12px;
+                font-weight: bold;
+                color: #06c16a;
+                text-align: center;
+                width: 100%;
+            }
+
+            .controls-row {
+                display: flex;
+                width: 80%;
+                justify-content: space-between;
+                align-items: center;
+                
+            }
+
+            .buttonStop {
+                background-color: #666666 !important;
+                color: white;
+                padding: 10px 20px;
+                border: none;
+                border-radius: 30px;
+                font-weight: bold;
+                font-size: 14px;
+                cursor: pointer;
+            }
+
+            .target-icon {
+                width: 40px;
+                height: 40px;
+                display: flex;
+                padding:7px;
+                justify-content: center;
+                background-color: #06c16a;
+                border-radius: 50px;
+                align-items: center;
+            
+            }
+
+            .bottom-controls {
+                display: flex;
+                width: 90%;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: 10px;
+            }
+
+            .reset-button {
+                background-color: #3333 !important;
+                border: 1px solid #06c16a ;
+                color: #06c16a;
+                padding: 3px 10px !important;
+                border-radius: 20px !important;
+                font-size: 14px !important;
+                width: 30% !important;
+                cursor: pointer !important;
+            }
+
+            
+
+            /* Animación para cambiar valores */
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); opacity: 0.8; }
+                100% { transform: scale(1); }
+            }
+
+            .value-change {
+                animation: pulse 0.5s ease-in-out;
+            }
+
+            /* Estilos para el switch de plataforma */
+            .platform-switch-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 20px;
+                width: 100%;
+            }
+
+            .switch-label {
+                margin-bottom: 10px;
+                font-weight: 600;
+                color: #fff;
+            }
+
+            .platform-switch {
+                position: relative;
+                width: 100%;
+                height: 50px;
+                border-radius: 25px;
+                background: #e0e0e0;
+                box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+                display: flex;
+                align-items: center;
+                padding: 2px;
+                cursor: pointer;
+                overflow: hidden;
+                margin: 0 auto;
+            }
+
+            .platform-option {
+                flex: 1;
+                text-align: center;
+                z-index: 1;
+                color: #020617 !important;
+                font-weight: 500;
+                transition: color 0.3s;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+            }
+
+            .platform-option.active {
+                color: #fff;
+            }
+
+            .platform-slider {
+                position: absolute;
+                top: 2px;
+                left: 2px;
+                width: calc(50% - 2px);
+                height: calc(100% - 4px);
+                border-radius: 23px;
+                background: #06c16a;
+                transition: left 0.3s ease;
+            }
+
+            .platform-slider.doordash {
+                background: #ff3008;
+                left: 2px;
+            }
+
+            .platform-slider.ubereats {
+                background: #06c16a;
+                left: calc(50% + 2px);
+            }
+
+            /* Estilos para el indicador de servidor - siempre verde */
+            .server-status {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                padding: 10px;
+                background: #333;
+                border-radius: 0 0 5px 5px;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+                z-index: 10;
+            }
+
+            .server-indicator {
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                background-color: #06c16a !important; /* Siempre verde */
+                animation: blink 1.5s infinite;
+            }
+
+            .server-text {
+                font-weight: 500;
+                color: #fff;
+                font-size: 14px;
+            }
+
+            @keyframes blink {
+                0% { opacity: 1; }
+                50% { opacity: 0.4; }
+                100% { opacity: 1; }
+            }
+                
+        </style>
+    </head>
+    <body>
+        
+        <section class="bodyApp">
+
+        
+
+
+            
+            
+                <div class="loaderActivate">
+                    <div class="loader-columns">
+                        <div class="metrics-column">
+                            <div class="metric">
+                                <span class="metric-name">Catch probability</span>
+                                <span class="metric-value" id="catchProbability">+1.5%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-name">Quality of orders</span>
+                                <span class="metric-value" id="qualityOrders">x1.1</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-name">Close competition</span>
+                                <span class="metric-value" id="closeCompetition">Low</span>
+                            </div>
+                        </div>
+                        <div class="animation-column">
+                            <div id="wifi-loader">
+                                <svg viewBox="0 0 86 86" class="circle-outer">
+                                    <circle r="40" cy="43" cx="43" class="back"></circle>
+                                    <circle r="40" cy="43" cx="43" class="front"></circle>
+                                    <circle r="40" cy="43" cx="43" class="new"></circle>
+                                </svg>
+                                <svg viewBox="0 0 60 60" class="circle-middle">
+                                    <circle r="27" cy="30" cx="30" class="back"></circle>
+                                    <circle r="27" cy="30" cx="30" class="front"></circle>
+                                </svg>
+                                <svg viewBox="0 0 34 34" class="circle-inner">
+                                    <circle r="14" cy="17" cx="17" class="back"></circle>
+                                    <circle r="14" cy="17" cx="17" class="front"></circle>
+                                </svg>
+                                <div class="premium-text">You are a premium user</div>
+                            </div>
+                        </div>
+                    </div>
+                
+
+                    <div class="recommended-command">
+                        <span class="command-label">Recommended command</span>
+                        <span class="command-value">Try to move...</span>
+                    </div>
+                
+
+                    <div class="controls-row">
+                        <button class="buttonStop" id="buttonStop">STOP NOW</button>
+                        <div class="target-icon" id="targetIcon" onclick="togglePopup()">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M448 256A192 192 0 1 0 64 256a192 192 0 1 0 384 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160zm0-224a144 144 0 1 1 0 288 144 144 0 1 1 0-288zM224 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg>
+                        </div>
+                    </div>
+
+                    <p style="padding: 0px; margin-bottom: 10px;" class="text-shinee">There are new orders, keep moving...</p>
+        
+                    <div class="bottom-controls">
+                        <div class="checkboxContent">
+                            <input type="checkbox" id="checkboxInput" checked>
+                            <label for="checkboxInput" class="toggleSwitch"></label>
+                            <p>Re-sync / Boost</p>
+                        </div>
+                        <button id="resetInterface" class="reset-button">Reset</button>
+                    </div>
+                </div>  
+        
+        
+                <div class="contentActivateButton">
+        
+                    <div class="inputAppActivateCode">
+                    <p class="btn-shine"><span id="codeOutput"></span> </p>
+                    </div>
+        
+                    <div class="botonera">
+                        <button class="buttonConfig"  onclick="togglePopup()">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 512 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M0 416c0 17.7 14.3 32 32 32l54.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-246.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 384c-17.7 0-32 14.3-32 32zm128 0a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM320 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm32-80c-32.8 0-61 19.7-73.3 48L32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l246.7 0c12.3-28.3 40.5-48 73.3-48s61-19.7 73.3-48l54.7 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-54.7 0c-12.3-28.3-40.5-48-73.3-48zM192 128a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm73.3-64C253 35.7 224.8 16 192 16s-61 19.7-73.3 48L32 64C14.3 64 0 78.3 0 96s14.3 32 32 32l86.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 128c17.7 0 32-14.3 32-32s-14.3-32-32-32L265.3 64z"/></svg>                    
+                            <button class="buttonActivate" id="buttonActivate" >ACTIVATE NOW</button>
+                            
+                    </div>
+                    <p style="padding: 0px; margin-bottom: 10px;" class="text-shinee">I'm offline, activate me now</p>
+                    
+                </div>
+
+            
+            
+
+            
+            
+            
+
+        </section>
+
+        <div id="popupOverlay" class="popup-overlay" onclick="closePopup()"></div>
+        <div id="parametersPopup" class="popup">
+            <div class="popup-header">
+                <h2>Parameters Configuration</h2>
+                <p>Probability of change recommendation: <span id="demandPercentage">60%</span></p>
+            </div>
+            <div class="popup-body">
+                <!-- Selector de plataforma -->
+                <div class="platform-switch-container">
+                    <div class="switch-label">Select Platform</div>
+                    <div class="platform-switch" id="platformSwitch">
+                        <div class="platform-slider doordash" id="platformSlider"></div>
+                        <div class="platform-option active" data-platform="doordash">
+                            DD
+                        </div>
+                        <div class="platform-option" data-platform="ubereats">
+                           
+                            UE
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slider-container">
+                    <label for="slider1">Force larger radius (miles):</label>
+                    <div class="containerBarraDeslizante">
+                        <input type="range" id="slider1" min="2" max="8" step="2" value="2" class="custom-range">
+                        <span id="slider1Value">2</span>
+                    </div>
+                </div>
+                
+                <div class="slider-container">
+                    <label for="slider2">Simulate movement:</label>
+                    <div class="containerBarraDeslizante">
+                        <input type="range" id="slider2" min="2" max="8" step="2" value="2" class="custom-range">
+                        <span id="slider2Value">2</span>
+                    </div>
+                </div>
+                
+                <button class="buttonUpdate" onclick="updateValues()">Update</button>
+            </div>
+            
+            <!-- Indicador de Server Working -->
+            <div class="server-status">
+                <div class="server-indicator"></div>
+                <span class="server-text">Server Working</span>
+            </div>
+            
+            <div class="popup-footer">
+                <p>Do not modify values if you do not know the correct parameters. A value can force the application to work or saturate the network in some cases. Consult with your partner for the best configuration or simply do not modify them</p>
+            </div>
+        </div>
+
+        <div id="notificationSettings" class="notificationSettings">
+            <span class="close-btn" onclick="closeNotification()">&times;</span>
+            Parameters successfully updated
+        </div>
+        
+        <div id="notification" class="notification hidden">
+        <div class="notification-content">
+        <div class="flight-info">
+            <div class="headerPush">
+                <div class="logoCalabera">
+                    <span class="calaveraPush">💀</span>
+                    <span class="airline"> BOT.MASIVE.TEAM</span>
+                </div>
+                
+                <span class="versionPush">Versión X 2.0.1</span>
+            </div>
+            
+            <div class="flight-infoTitle">
+                <div class="route">
+                    <span class="arrival">0.00 miles</span>
+                    <span class="departure">00:00:00</span>
+                </div>
+
+                <div class="contadorVelocidad">
+                    <span id="velocidad">0.0</span> mph 
+                </div>
+
+                <div class="containtCoordenadas">
+                    <div class="status">Lat: 40.71° N</div>
+                    <div class="status">Lon: 74.00° W</div>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="gate-info">
+            <span id="codigoUser"></span>
+            <div class="moventMenu">
+                <span class="gate">
+                
+                    <span class="iconActive">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="13" fill="none" viewBox="0 0 10 13">
+                            <path fill="#ff3008" d="M6.692 2.604a.615.615 0 0 0 0-.875L5.129.18a.63.63 0 0 0-.884 0 .615.615 0 0 0 0 .876l.502.497C2.103 1.684 0 3.849 0 6.5c0 1.187.422 2.278 1.126 3.131a.63.63 0 0 0 .88.088.615.615 0 0 0 .088-.871A3.675 3.675 0 0 1 1.25 6.5c0-1.962 1.536-3.569 3.482-3.705l-.487.482a.615.615 0 0 0 0 .875.63.63 0 0 0 .884 0l1.563-1.548Zm1.051.464a.615.615 0 0 0-.023.875A3.68 3.68 0 0 1 8.75 6.5c0 1.962-1.536 3.569-3.482 3.705l.487-.482a.615.615 0 0 0 0-.875.63.63 0 0 0-.884 0l-1.563 1.548a.615.615 0 0 0 0 .875l1.563 1.548a.63.63 0 0 0 .884 0 .615.615 0 0 0 0-.876l-.502-.497C7.897 11.316 10 9.151 10 6.5a4.92 4.92 0 0 0-1.373-3.41.63.63 0 0 0-.884-.022Z"/>
+                        </svg>
+                        
+                    </span>
+                    MOVEMENT
+                </span>
+                <div class="speed-controls">
+                    <button class="speed-button" id="increase-speed">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 14 14">
+                            <path fill="#ffffff" d="M4.2 6.3a.7.7 0 1 0 0 1.4h5.6a.7.7 0 1 0 0-1.4H4.2ZM7 0a7 7 0 1 0 0 14A7 7 0 0 0 7 0ZM1.4 7a5.6 5.6 0 1 1 11.2 0A5.6 5.6 0 0 1 1.4 7Z"/>
+                        </svg>    
+                    </button>
+                    <button class="speed-button" id="decrease-speed">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 14 14">
+                            <path fill="#ffffff" d="M7 3.5c.322 0 .583.261.583.583v2.334h2.334a.583.583 0 0 1 0 1.166H7.583v2.334a.583.583 0 0 1-1.166 0V7.583H4.083a.583.583 0 1 1 0-1.166h2.334V4.083c0-.322.26-.583.583-.583ZM0 7a7 7 0 1 1 14 0A7 7 0 0 1 0 7Zm7-5.833a5.833 5.833 0 1 0 0 11.666A5.833 5.833 0 0 0 7 1.167Z"/>
+                        </svg>
+                    </button>
+                    
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+        <audio id="button-sound" src="https://uber.botmasive.com/wp-content/uploads/2024/08/WhatsApp-Video-2024-08-11-at-8.06.51-PM.mp3" preload="auto"></audio>
+
+    <script>
+            // Funciones de utilidad
+        function $(id) { 
+            return typeof id === 'string' ? document.getElementById(id) : id;
+        }
+
+        // Variables para controlar los colores de la plataforma
+        let currentPlatform = localStorage.getItem('platform') || 'doordash';
+        const platformColors = {
+            doordash: {
+                primary: '#ff3008',
+                secondary: '#ffd6ce',
+                text: '#fdafa0',
+                gradient: 'linear-gradient(to right, #d72009 0%, #ff4d4d 20%, #808080 40%, #ff4d4d 60%, #d72009 80%)'
+            },
+            ubereats: {
+                primary: '#06c16a',
+                secondary: '#c8f4dc',
+                text: '#6dd9a5',
+                gradient: 'linear-gradient(to right, #06a159 0%, #4dff8e 20%, #808080 40%, #4dff8e 60%, #06a159 80%)'
+            }
+        };
+
+        // Función para aplicar los colores de la plataforma seleccionada
+        function applyPlatformColors(platform) {
+            const colors = platformColors[platform];
+            
+            // Actualizar directamente los estilos CSS en línea
+            const elementsToUpdateColor = [
+                { selector: '.buttonActivate', property: 'backgroundColor' },
+                { selector: '.button', property: 'backgroundColor' },
+                { selector: '.button:hover', property: 'backgroundColor' },
+                { selector: '#checkboxInput:checked+.toggleSwitch', property: 'backgroundColor' },
+                { selector: '.checkboxContent p', property: 'color' },
+                { selector: '.buttonForm', property: 'backgroundColor' },
+                { selector: '.inputVerificator', property: 'border-color' },
+                { selector: '.buttonConfig', property: 'border-color' },
+                { selector: '.buttonConfig2', property: 'border-color' },
+                { selector: '.custom-range::-webkit-slider-thumb', property: 'background' },
+                { selector: '.custom-range::-moz-range-thumb', property: 'background' },
+                { selector: '.departure', property: 'color' },
+                { selector: '.iconActive', property: 'border-color' },
+                { selector: '.speed-button', property: 'backgroundColor' },
+                { selector: '.calaveraPush', property: 'color' },
+                { selector: '.versionPush', property: 'color' },
+                { selector: '.metric-value', property: 'color' },
+                { selector: '.command-value', property: 'color' },
+                { selector: '.premium-text', property: 'color' },
+                { selector: '.target-icon', property: 'backgroundColor' },
+                { selector: '.reset-button', property: 'border-color' },
+                { selector: '.reset-button', property: 'color' },
+                { selector: '.notificationSettings', property: 'backgroundColor' },
+                { selector: '.buttonUpdate', property: 'backgroundColor' },
+                { selector: '.server-indicator', property: 'backgroundColor' },
+                { selector: '.inputAppActivateCode', property: 'border-color' },
+                { selector: '.elementor-269', property: 'backgroundColor' }
+            ];
+
+            // Aplicar colores directamente modificando el DOM para elementos específicos
+            document.querySelectorAll('.wifi-loader').forEach(el => {
+                el.style.setProperty('--front-color', colors.primary);
+                el.style.setProperty('--back-color', colors.secondary);
+                el.style.setProperty('--text-color', colors.text);
+            });
+
+            // Actualizar el elemento wifi-loader principal
+            const wifiLoader = document.getElementById('wifi-loader');
+            if (wifiLoader) {
+                wifiLoader.style.setProperty('--front-color', colors.primary);
+                wifiLoader.style.setProperty('--back-color', colors.secondary);
+                wifiLoader.style.setProperty('--text-color', colors.text);
+            }
+            
+            // Actualizar textos con brillo
+            document.querySelectorAll('.text-shinee').forEach(el => {
+                el.style.background = colors.gradient;
+                el.style.backgroundSize = '200% auto';
+                el.style.backgroundClip = 'text';
+                el.style.webkitBackgroundClip = 'text';
+                el.style.webkitTextFillColor = 'transparent';
+            });
+            
+            // Actualizar iconos SVG
+            document.querySelectorAll('svg path').forEach(path => {
+                const fill = path.getAttribute('fill');
+                if (fill === '#ff3008' || fill === '#06c16a') {
+                    path.setAttribute('fill', colors.primary);
+                }
+            });
+            
+            // Crear una hoja de estilo temporal para actualizar todos los estilos CSS
+            let styleEl = document.getElementById('platform-styles');
+            if (!styleEl) {
+                styleEl = document.createElement('style');
+                styleEl.id = 'platform-styles';
+                document.head.appendChild(styleEl);
+            }
+            
+            // Generar las reglas CSS para la plataforma actual
+            let css = `
+                #wifi-loader {
+                    --background: ${colors.primary};
+                    --front-color: ${colors.primary};
+                    --back-color: ${colors.secondary};
+                    --text-color: ${colors.text};
+                }
+                .text-shinee {
+                    background: ${colors.gradient};
+                    background-size: 200% auto;
+                    background-clip: text;
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                }
+                .buttonActivate, .button, .button:hover, .target-icon, .speed-button {
+                    background-color: ${colors.primary} !important;
+                }
+                .buttonUpdate {
+                    background-color: ${colors.primary} !important;
+                }
+                #checkboxInput:checked+.toggleSwitch {
+                    background-color: ${colors.primary} !important;
+                }
+                .checkboxContent p, .metric-value, .command-value, .premium-text, .versionPush, .calaveraPush, .reset-button {
+                    color: ${colors.primary} !important;
+                }
+                .inputVerificator, .iconActive, .reset-button {
+                    border-color: ${colors.primary} !important;
+                }
+                .buttonConfig, .buttonConfig2 {
+                    border: solid 2px ${colors.primary} !important;
+                }
+                .custom-range::-webkit-slider-thumb {
+                    background: ${colors.primary} !important;
+                }
+                .custom-range::-moz-range-thumb {
+                    background: ${colors.primary} !important;
+                }
+                .departure, .gate-info {
+                    color: ${colors.primary} !important;
+                }
+                .inputAppActivateCode {
+                    border: solid 1px ${colors.primary}85 !important;
+                }
+                .buttonForm {
+                    background-color: ${colors.primary} !important;
+                }
+                .server-indicator {
+                    background-color: ${colors.primary} !important;
+                }
+                .platform-slider.${platform} {
+                    background: ${colors.primary} !important;
+                }
+                .notificationSettings {
+                    background-color: ${colors.primary} !important;
+                }
+            `;
+            
+            styleEl.textContent = css;
+            
+            // Guardar la preferencia del usuario
+            localStorage.setItem('platform', platform);
+            currentPlatform = platform;
+            
+            // Ajustar la posición del slider
+            const platformSlider = document.getElementById('platformSlider');
+            if (platformSlider) {
+                platformSlider.className = 'platform-slider ' + platform;
+            }
+            
+            // Actualizar clases activas de las opciones
+            const options = document.querySelectorAll('.platform-option');
+            if (options && options.length === 2) {
+                if (platform === 'doordash') {
+                    options[0].classList.add('active');
+                    options[1].classList.remove('active');
+                } else {
+                    options[0].classList.remove('active');
+                    options[1].classList.add('active');
+                }
+            }
+        }
+
+        // Manejo de código de usuario
+        const queryString = window.location.search;
+        const urlParams = new URLSearchParams(queryString);
+        const userCode = urlParams.get('codigo');
+
+        if (userCode) {
+            localStorage.setItem('userCode', userCode);
+            const baseUrl = window.location.href.split('?')[0];
+            history.replaceState({}, document.title, baseUrl);
+        }
+
+        function updateUserCode() {
+            const userCodeElement = $('codigoUser');
+            const code = localStorage.getItem('userCode') || '169TNA-D9I09L';
+            userCodeElement.textContent = code;
+            $('codeOutput').innerText = code;
+        }
+
+        // Manejo de UI y animaciones
+        let loaderActivate, contentActivateButton, buttonActivate, buttonStop;
+
+        function showLoaderActivate() {
+            loaderActivate.style.display = 'flex';
+            contentActivateButton.style.display = 'none';
+            
+            // Iniciar simulación de parámetros
+            startParametersSimulation();
+        }
+
+        function showContentActivateButton() {
+            loaderActivate.style.display = 'none';
+            contentActivateButton.style.display = 'flex';
+            
+            // Detener simulación de parámetros
+            stopParametersSimulation();
+        }
+
+        // Manejo de simulación de parámetros
+        let catchProbInterval, qualityOrdersInterval, closeCompetitionInterval;
+        let currentCatchProb = 1.5;
+        let currentQualityOrders = 1.1;
+        let competitionLevels = ["Low", "Medium", "Acceptable", "Competence"];
+        let currentCompetitionIndex = 0;
+
+        // Función para animar cambio de valor
+        function animateValueChange(elementId) {
+            const element = $(elementId);
+            element.classList.add('value-change');
+            setTimeout(() => {
+                element.classList.remove('value-change');
+            }, 500);
+        }
+
+        // Simulación de parámetros
+        function startParametersSimulation() {
+            // Simulación de Catch Probability (entre +1.5% y +3.5%)
+            catchProbInterval = setInterval(() => {
+                currentCatchProb = (Math.random() * 2 + 1.5).toFixed(1);
+                $('catchProbability').textContent = '+' + currentCatchProb + '%';
+                animateValueChange('catchProbability');
+            }, getRandomInterval(3000, 6000)); // Cambio cada 3-6 segundos
+
+            // Simulación de Quality of Orders (entre x1.1 y x3.3)
+            qualityOrdersInterval = setInterval(() => {
+                currentQualityOrders = (Math.random() * 2.2 + 1.1).toFixed(1);
+                $('qualityOrders').textContent = 'x' + currentQualityOrders;
+                animateValueChange('qualityOrders');
+            }, getRandomInterval(4000, 7000)); // Cambio cada 4-7 segundos
+
+            // Simulación de Close Competition (valores discretos)
+            closeCompetitionInterval = setInterval(() => {
+                currentCompetitionIndex = Math.floor(Math.random() * competitionLevels.length);
+                $('closeCompetition').textContent = competitionLevels[currentCompetitionIndex];
+                animateValueChange('closeCompetition');
+            }, getRandomInterval(5000, 8000)); // Cambio cada 5-8 segundos
+        }
+
+        // Generar intervalo aleatorio entre min y max
+        function getRandomInterval(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        // Detener simulación
+        function stopParametersSimulation() {
+            clearInterval(catchProbInterval);
+            clearInterval(qualityOrdersInterval);
+            clearInterval(closeCompetitionInterval);
+        }
+
+        // Reset de valores de interfaz
+        function resetInterface() {
+            // Detener simulaciones existentes
+            stopParametersSimulation();
+            
+            // Resetear valores a iniciales
+            currentCatchProb = 1.5;
+            currentQualityOrders = 1.1;
+            currentCompetitionIndex = 0;
+            
+            $('catchProbability').textContent = '+' + currentCatchProb + '%';
+            $('qualityOrders').textContent = 'x' + currentQualityOrders;
+            $('closeCompetition').textContent = competitionLevels[currentCompetitionIndex];
+            
+            // Esperar 2 segundos y reiniciar si estamos en la vista de loaderActivate
+            if (loaderActivate.style.display === 'flex') {
+                setTimeout(() => {
+                    startParametersSimulation();
+                }, 2000);
+            }
+        }
+
+        // Manejo de popups y notificaciones
+        function togglePopup() {
+            const popup = $('parametersPopup');
+            const overlay = $('popupOverlay');
+            popup.style.display = popup.style.display === 'none' ? 'block' : 'none';
+            overlay.style.display = overlay.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function closePopup() {
+            $('parametersPopup').style.display = 'none';
+            $('popupOverlay').style.display = 'none';
+        }
+
+        function updateDemandPercentage() {
+            // Limitar el porcentaje de demanda a máximo 75% como se solicitó
+            const percentage = Math.floor(Math.random() * (75 - 60 + 1)) + 60;
+            $('demandPercentage').textContent = percentage + '%';
+        }
+
+        function updateValues() {
+            const slider1Value = $('slider1').value;
+            const slider2Value = $('slider2').value;
+            localStorage.setItem('slider1', slider1Value);
+            localStorage.setItem('slider2', slider2Value);
+            showNotification();
+        }
+
+        function loadSavedValues() {
+            const slider1 = $('slider1');
+            const slider2 = $('slider2');
+            const slider1Value = localStorage.getItem('slider1');
+            const slider2Value = localStorage.getItem('slider2');
+            
+            if (slider1Value) {
+                slider1.value = slider1Value;
+                $('slider1Value').textContent = slider1Value;
+            }
+            if (slider2Value) {
+                slider2.value = slider2Value;
+                $('slider2Value').textContent = slider2Value;
+            }
+        }
+
+        function updateSliderValue(sliderId) {
+            const slider = $(sliderId);
+            $(sliderId + 'Value').textContent = slider.value;
+        }
+
+        function showNotification() {
+            const notificationSettings = $('notificationSettings');
+            notificationSettings.classList.add('show');
+            setTimeout(() => notificationSettings.classList.remove('show'), 3000);
+        }
+
+        function closeNotification() {
+            $('notificationSettings').classList.remove('show');
+        }
+
+        // Timer y cálculo de distancia
+        let startTime, timerInterval, distanceInterval, distance = 0, lastUpdateTime;
+        let currentSpeedIndex = 1;
+        const speeds = [3, 2, 1];
+        const speedMph = [25, 35, 45];
+
+        function updateVelocidad() {
+            // Corregir la referencia al elemento velocidad
+            const velocidadElement = document.getElementById('velocidad');
+            if (velocidadElement) {
+                velocidadElement.textContent = speedMph[currentSpeedIndex].toFixed(2);
+            }
+        }
+
+        function updateTimer() {
+            const currentTime = new Date().getTime();
+            const elapsedTime = currentTime - startTime;
+            const hours = Math.floor(elapsedTime / 3600000).toString().padStart(2, '0');
+            const minutes = Math.floor((elapsedTime % 3600000) / 60000).toString().padStart(2, '0');
+            const seconds = Math.floor((elapsedTime % 60000) / 1000).toString().padStart(2, '0');
+            
+            // Corregir la referencia al elemento departure
+            const departureElement = document.querySelector('.departure');
+            if (departureElement) {
+                departureElement.textContent = `${hours}:${minutes}:${seconds}`;
+            }
+        }
+
+        function updateDistance() {
+            const now = Date.now();
+            if (lastUpdateTime) {
+                const elapsed = (now - lastUpdateTime) / 3600000;
+                distance += speedMph[currentSpeedIndex] * elapsed;
+                
+                // Corregir la referencia al elemento arrival
+                const arrivalElement = document.querySelector('.arrival');
+                if (arrivalElement) {
+                    arrivalElement.textContent = `${distance.toFixed(2)} miles`;
+                }
+            }
+            lastUpdateTime = now;
+        }
+
+        function startTimer() {
+            startTime = new Date().getTime();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            // Corregir la referencia al elemento departure
+            const departureElement = document.querySelector('.departure');
+            if (departureElement) {
+                departureElement.textContent = '00:00:00';
+            }
+        }
+
+        function startDistanceCalculation() {
+            distance = 0; // Reiniciar distancia a 0
+            lastUpdateTime = Date.now();
+            distanceInterval = setInterval(updateDistance, 1000);
+        }
+
+        function stopDistanceCalculation() {
+            clearInterval(distanceInterval);
+            distance = 0;
+            // Corregir la referencia al elemento arrival
+            const arrivalElement = document.querySelector('.arrival');
+            if (arrivalElement) {
+                arrivalElement.textContent = '0.00 miles';
+            }
+            lastUpdateTime = null;
+        }
+
+        function updateSpeed() {
+            const iconActiveElement = document.querySelector('.iconActive svg');
+            if (iconActiveElement) {
+                iconActiveElement.style.setProperty('--spin-duration', `${speeds[currentSpeedIndex]}s`);
+            }
+            updateVelocidad();
+        }
+
+        // Configuración de OneSignal
+        window.OneSignal = window.OneSignal || [];
+        OneSignal.push(function() {
+            OneSignal.init({
+                appId: "00474ac9-e9b4-4b40-af43-7a2a438d5313",
+            });
+        });
+
+        // Función para solicitar permiso de notificaciones y guardar el ID de usuario
+        function setupOneSignal() {
+            OneSignal.push(function() {
+                OneSignal.on('subscriptionChange', function (isSubscribed) {
+                    if (isSubscribed) {
+                        OneSignal.getUserId(function(userId) {
+                            localStorage.setItem('oneSignalUserId', userId);
+                            console.log('OneSignal User ID:', userId);
+                        });
+                    }
+                });
+                OneSignal.showSlidedownPrompt();
+            });
+        }
+
+        // Función para enviar notificación push de activación
+        function sendActivationPushNotification() {
+            const userId = localStorage.getItem('oneSignalUserId');
+            if (!userId) {
+                console.log('No se encontró ID de usuario de OneSignal');
+                return;
+            }
+            const notificationData = {
+                app_id: "00474ac9-e9b4-4b40-af43-7a2a438d5313",
+                include_player_ids: [userId],
+                contents: {"en": "Capturing orders, keep moving..."},
+                headings: {"en": "💀 BOT.MASIVE.TEAM"}
+            };
+            sendNotification(notificationData);
+        }
+
+        // Función para enviar notificación push de detención
+        function sendStopPushNotification() {
+            const userId = localStorage.getItem('oneSignalUserId');
+            if (!userId) {
+                console.log('No se encontró ID de usuario de OneSignal');
+                return;
+            }
+            const notificationData = {
+                app_id: "00474ac9-e9b4-4b40-af43-7a2a438d5313",
+                include_player_ids: [userId],
+                contents: {"en": "Algorithm stopped"},
+                headings: {"en": "💀 BOT.MASIVE.TEAM"}
+            };
+            console.log('Enviando notificación de detención con ID:', userId);
+            sendNotification(notificationData);
+        }
+
+        // Función genérica para enviar notificaciones
+        function sendNotification(notificationData) {
+            fetch('https://onesignal.com/api/v1/notifications', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Basic MTk1NDVkZTAtYjI4ZC00ZWE1LWI5ODUtMjE3ZjRhZTNmYzM5'
+                },
+                body: JSON.stringify(notificationData)
+            })
+            .then(response => response.json())
+            .then(data => console.log('Notificación enviada:', data))
+            .catch(error => console.error('Error al enviar notificación:', error));
+        }
+
+        // Event Listeners y inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            loaderActivate = document.querySelector('.loaderActivate');
+            contentActivateButton = document.querySelector('.contentActivateButton');
+            buttonActivate = $('buttonActivate');
+            buttonStop = $('buttonStop');
+            
+            loaderActivate.style.display = 'none';
+            
+            // Inicializar el interruptor de plataforma
+            const platformSwitch = $('platformSwitch');
+            if (platformSwitch) {
+                // Aplicar la plataforma guardada
+                applyPlatformColors(currentPlatform);
+                
+                // Configurar evento click en el interruptor de plataforma
+                platformSwitch.addEventListener('click', function() {
+                    // Cambiar la plataforma
+                    const newPlatform = currentPlatform === 'doordash' ? 'ubereats' : 'doordash';
+                    applyPlatformColors(newPlatform);
+                });
+                
+                // Configurar clic en las opciones individuales
+                const platformOptions = document.querySelectorAll('.platform-option');
+                platformOptions.forEach(option => {
+                    option.addEventListener('click', function(e) {
+                        e.stopPropagation(); // Evitar que el clic llegue al padre
+                        const platform = this.getAttribute('data-platform');
+                        applyPlatformColors(platform);
+                    });
+                });
+            }
+            
+            buttonActivate.addEventListener('click', () => {
+                showLoaderActivate();
+                startTimer();
+                startDistanceCalculation();
+                
+                updateUserCode();
+                $('notification').classList.remove('hidden');
+                sendActivationPushNotification(); // Enviar notificación push al activar
+                
+                // Iniciar rotación de textos de comando
+                startCommandTextRotation();
+                
+                // Inicializar el velocímetro
+                updateVelocidad();
+            });
+            
+            buttonStop.addEventListener('click', () => {
+                showContentActivateButton();
+                sendStopPushNotification(); // Enviar notificación push al detener
+                $('notification').classList.add('hidden');
+                stopTimer();
+                stopDistanceCalculation();
+                
+                // Detener rotación de textos de comando
+                stopCommandTextRotation();
+            
+                console.log('Botón Stop presionado, enviando notificación');
+            });
+            
+            $('decrease-speed').addEventListener('click', () => {
+                if (currentSpeedIndex < speeds.length - 1) {
+                    currentSpeedIndex++;
+                    updateSpeed();
+                }
+            });
+            
+            $('increase-speed').addEventListener('click', () => {
+                if (currentSpeedIndex > 0) {
+                    currentSpeedIndex--;
+                    updateSpeed();
+                }
+            });
+            
+            $('resetInterface').addEventListener('click', resetInterface);
+            
+            $('slider1').addEventListener('input', () => updateSliderValue('slider1'));
+            $('slider2').addEventListener('input', () => updateSliderValue('slider2'));
+            
+            // Hacer el icono target clickeable para abrir popup
+            $('targetIcon').addEventListener('click', togglePopup);
+            
+            loadSavedValues();
+            setupOneSignal();
+            updateDemandPercentage();
+            updateSpeed();
+        });
+        
+        // Rotación de textos de comando recomendado
+        const commandTexts = [
+            "Try to move...",
+            "Stay moving...", 
+            "Capturing surroundings", 
+            "Stay like this",
+            "Go to your dash app"
+        ];
+        let commandTextIndex = 0;
+        let commandTextInterval;
+        
+        function startCommandTextRotation() {
+            // Cambiar texto cada minuto (60000 ms)
+            commandTextInterval = setInterval(() => {
+                commandTextIndex = (commandTextIndex + 1) % commandTexts.length;
+                const commandValue = document.querySelector('.command-value');
+                commandValue.textContent = commandTexts[commandTextIndex];
+                animateValueChange('command-value');
+            }, 60000);
+        }
+        
+        function stopCommandTextRotation() {
+            clearInterval(commandTextInterval);
+            const commandValue = document.querySelector('.command-value');
+            commandValue.textContent = commandTexts[0]; // Restaurar al texto inicial
+        }
+        
+        const buttons = document.querySelectorAll('button, input[type="checkbox"]');
+        const sound = document.getElementById('button-sound');
+
+        // Función para reproducir el sonido
+        function playSound() {
+            sound.currentTime = 0; // Reinicia el sonido si se reproduce repetidamente
+            sound.play();
+        }
+
+        // Asignar la función de reproducción a cada botón y checkbox
+        buttons.forEach(button => {
+            button.addEventListener('click', playSound);
+        });
+        
+        // Inicializar los colores correctos según la plataforma seleccionada al cargar la página
+        window.addEventListener('load', function() {
+            // Garantizar que los colores se apliquen después de que DOM esté completamente cargado
+            setTimeout(function() {
+                applyPlatformColors(currentPlatform);
+            }, 100);
+        });
+    </script>
+    </body>
+    </html>

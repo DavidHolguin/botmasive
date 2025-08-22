@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // Verificar si la variable userCode existe y no está vacía en localStorage
+        if(localStorage.getItem("userCode") && localStorage.getItem("userCode").trim() !== "") {
+            // Redireccionar a la página web deseada si userCode existe y no está vacía
+            window.location.href = "https://botmasive.com/codigovalido/";
+        } else {
+            // Redireccionar a otra URL si userCode no existe o está vacía
+            window.location.href = "https://botmasive.com/iniciarapp/";
+        }
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

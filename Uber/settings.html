@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <style>
+        
+        .settingsContainer {
+            background-color: white;
+            border-radius: 10px;
+            margin: 0 auto;
+            padding: 2rem;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+        }
+        #main #content-wrap.container {
+            width: 100% !important;
+            padding: 0px !important;
+        }
+        .settingsH2 {
+            font-size: 30px;
+            line-height: 32px;
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+        }
+        .settingsLogo {
+            width: 115px;
+        }
+        .settingsLabel {
+            display: block;
+            font-family: "Poppins", sans-serif;
+            margin-top: 15px;
+            font-size: 16px;
+            font-family: "Poppins", sans-serif;
+            line-height: 18px;
+            text-align: center;
+        }
+        .settingsInput {
+            border: solid 2px #06c16a !important;
+            border-radius: 50px !important;
+            text-align: center;
+            font-family: "Poppins", sans-serif;
+            box-sizing: border-box !important;
+        }
+        .settingsButton {
+            background-color: #06c16a;
+            color: white;
+            border: none;
+            border-radius: 50px !important;
+            padding: 10px 20px;
+            margin-top: 20px;
+            font-family: "Poppins", sans-serif;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+        }
+        
+        footer {
+            background-color: #06c16a;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+          
+        }
+        footer p {
+            font-size: 15px;
+            font-family: "Poppins", sans-serif;
+            line-height: 17px;
+            margin: 0;
+            text-align: center;
+        }
+        .settingsTitleSettings {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .titlePageSettings {
+            display: flex;
+            flex-direction: column;
+        }
+        .titlePageSettings p {
+            margin: 0;
+            font-size: 20px;
+            line-height: 22px;
+        }
+        form {
+            width: 70%;
+        }
+    </style>
+</head>
+<body>
+    <div class="settingsContainer">
+
+
+        <div class="settingsTitleSettings">
+            <div class="settingsLogo">
+                <img src="https://botmasive.com/wp-content/uploads/2024/05/x.png" alt="">
+            </div>
+            <div class="titlePageSettings">
+                <h2 class="settingsH2">Setting</h2>
+                <p>bt-server-system</p>
+            </div>
+        </div>
+        
+        
+        <form id="settingsForm">
+            <label for="zipCode" class="settingsLabel">Initial ZIP Code</label>
+            <input type="text" id="zipCode" name="zipCode" class="settingsInput">
+            
+            <label for="dnsPort" class="settingsLabel">DNS Port</label>
+            <input type="text" id="dnsPort" name="dnsPort" class="settingsInput">
+            
+            <label for="server" class="settingsLabel">SERVER</label>
+            <input type="text" id="server" name="server" class="settingsInput">
+            
+            <button type="button" id="updateBtn" class="settingsButton">
+                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 19 19">
+                    <path fill="#fff" d="M17.248 5.128a6.333 6.333 0 0 1-4.265 10.696l-.316.008-5.214-.002 1.817 1.82a.792.792 0 0 1 .091 1.01l-.091.11a.792.792 0 0 1-1.01.09l-.11-.09-3.17-3.17a.791.791 0 0 1-.09-1.009l.09-.11 3.17-3.168a.792.792 0 0 1 1.211 1.01l-.091.11-1.818 1.816h5.214a4.75 4.75 0 0 0 4.742-4.469l.008-.279c0-1.301-.524-2.48-1.372-3.338a.792.792 0 0 1 1.09-1.147l.113.113ZM10.742.14l.11.092L14.02 3.4l.091.11c.187.27.187.63 0 .9l-.091.11-3.17 3.168-.11.092a.793.793 0 0 1-.9 0l-.11-.092-.09-.11a.792.792 0 0 1 0-.9l.09-.11 1.82-1.818-5.216.001a4.75 4.75 0 0 0-4.742 4.47l-.008.279a4.73 4.73 0 0 0 1.364 3.33c.136.14.22.332.22.544a.792.792 0 0 1-1.35.561A6.296 6.296 0 0 1 0 9.5c0-3.39 2.666-6.16 6.017-6.324l.316-.008h5.216L9.732 1.35l-.092-.11a.792.792 0 0 1 1.102-1.1Z"/>
+                  </svg>
+                  
+                  UPDATE
+                </button>
+        </form>
+        <p class="settingsFooter">Connecting Important Data</p>
+        
+        
+    </div>
+    <footer>
+        
+        <p class="settingsWarning">Check the availability of memberships in your area, consider moving if you can't find it.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('settingsForm');
+            const updateBtn = document.getElementById('updateBtn');
+            const inputs = form.querySelectorAll('.settingsInput');
+    
+            const defaultValues = {
+                zipCode: '82007',
+                dnsPort: '1.0.0.2',
+                server: 'RUSS.3'
+            };
+    
+            // Cargar valores guardados o usar valores por defecto
+            inputs.forEach(input => {
+                const savedValue = localStorage.getItem(input.id);
+                input.value = savedValue || defaultValues[input.id];
+            });
+    
+            // Función para animar la actualización
+            function animateUpdate(input) {
+                input.style.transition = 'all 0.3s';
+                input.style.backgroundColor = '#06c16a';
+                input.style.color = 'white';
+                
+                setTimeout(() => {
+                    input.style.backgroundColor = '';
+                    input.style.color = '';
+                }, 300);
+            }
+    
+            // Guardar valores y animar al actualizar
+            updateBtn.addEventListener('click', function() {
+                inputs.forEach(input => {
+                    localStorage.setItem(input.id, input.value);
+                    animateUpdate(input);
+                });
+                alert('Configuración actualizada');
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function() {
+            var audio = new Audio("https://msvteamserver.us/wp-content/uploads/2024/08/sonidoClic.mp3");
+    
+            document.querySelectorAll('button, a').forEach(function(element) {
+                element.addEventListener('click', function() {
+                    audio.play();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

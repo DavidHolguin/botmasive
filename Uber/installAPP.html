@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+       
+        .bot-masive-popup {
+            position: fixed;
+            top: 0px;
+            right: 0;
+            padding: 0.6rem;
+            font-family: "Poppins", sans-serif !important;
+            z-index: 1000;
+            height: 50px;
+            transition: bottom 0.4s ease-in-out;
+            display: none; /* Hide by default */
+        }
+
+        .bot-masive-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            text-align: center;
+            justify-content: flex-end;
+        }
+
+        .bot-masive-install-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ff3008, #ff2a00);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 12px;
+            cursor: pointer !important;
+            transition: background 0.3s;
+        }
+
+        .bot-masive-popup.active {
+            display: block;
+            bottom: 10%;
+        }
+    </style>
+</head>
+<body>
+    <div class="bot-masive-popup" id="botMasivePopup">
+        <div class="bot-masive-container">
+            <button class="bot-masive-install-btn" id="installBtn">Install APP</button>
+        </div>
+    </div>
+    <script>
+        const botMasivePopup = document.getElementById('botMasivePopup');
+        const installBtn = document.getElementById('installBtn');
+
+        let deferredPrompt;
+
+        // Function to check if PWA is installed
+        function isPWAInstalled() {
+            return window.matchMedia('(display-mode: standalone)').matches || 
+                   window.navigator.standalone || 
+                   document.referrer.includes('android-app://');
+        }
+
+        // Function to show or hide the install button
+        function toggleInstallButton() {
+            if (isPWAInstalled() || localStorage.getItem('pwaInstalled') === 'true') {
+                botMasivePopup.style.display = 'none';
+            } else {
+                botMasivePopup.classList.add('active');
+            }
+        }
+
+        // Check on page load
+        toggleInstallButton();
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            toggleInstallButton();
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    localStorage.setItem('pwaInstalled', 'true');
+                    deferredPrompt = null;
+                    toggleInstallButton();
+                }
+            } else {
+                alert('To install on iOS, open this site in Safari and select "Add to home screen".');
+            }
+        });
+
+        // Listen for changes in display mode
+        window.matchMedia('(display-mode: standalone)').addEventListener('change', (evt) => {
+            if (evt.matches) {
+                localStorage.setItem('pwaInstalled', 'true');
+                toggleInstallButton();
+            }
+        });
+    </script>
+</body>
+</html>

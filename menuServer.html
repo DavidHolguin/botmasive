@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+       .contenedor-oculto {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 300px;
+  height: 0;
+  background-color: #f0f0f0;
+  overflow: hidden;
+  transition: height 0.3s ease-in-out;
+  z-index: 999;
+}
+
+.contenido {
+  padding: 10px;
+}
+
+.mostrar {
+  height: 100px; /* altura del contenedor cuando se muestra */
+}
+
+
+    </style>
+</head>
+<body>
+    <div id="contenedor" class="contenedor-oculto">
+        <div class="contenido">
+          <p>Texto pequeño dentro del contenedor.</p>
+        </div>
+      </div>
+
+
+      <script>
+       document.querySelectorAll(".oceanwp-mobile-menu-icon").forEach(boton => {
+  boton.addEventListener("click", function() {
+    document.getElementById("contenedor").classList.add("mostrar");
+  });
+});
+
+document.querySelectorAll(".sidr-class-toggle-sidr-close").forEach(boton => {
+  boton.addEventListener("click", function() {
+    document.getElementById("contenedor").classList.remove("mostrar");
+  });
+});
+
+      </script>
+</body>
+</html>

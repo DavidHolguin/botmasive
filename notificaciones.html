@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
+</head>
+<body>
+    <script>
+        // Configuración de OneSignal
+window.OneSignal = window.OneSignal || [];
+OneSignal.push(function() {
+    OneSignal.init({
+        appId: "00474ac9-e9b4-4b40-af43-7a2a438d5313", // Reemplaza con tu appId de OneSignal
+    });
+});
+
+// Función para solicitar permiso de notificaciones y guardar el ID de usuario
+function setupOneSignal() {
+    OneSignal.push(function() {
+        OneSignal.on('subscriptionChange', function (isSubscribed) {
+            if (isSubscribed) {
+                OneSignal.getUserId(function(userId) {
+                    localStorage.setItem('oneSignalUserId', userId);
+                    console.log('OneSignal User ID:', userId);
+                });
+            }
+        });
+        OneSignal.showSlidedownPrompt();
+    });
+}
+
+// Función para enviar una notificación push genérica
+function sendPushNotification(title, message) {
+    const userId = localStorage.getItem('oneSignalUserId');
+    if (!userId) {
+        console.log('No se encontró ID de usuario de OneSignal');
+        return;
+    }
+    
+    const notificationData = {
+        app_id: "00474ac9-e9b4-4b40-af43-7a2a438d5313", // Reemplaza con tu appId de OneSignal
+        include_player_ids: [userId],
+        contents: {"en": message},
+        headings: {"en": title}
+    };
+
+    fetch('https://onesignal.com/api/v1/notifications', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Basic MTk1NDVkZTAtYjI4ZC00ZWE1LWI5ODUtMjE3ZjRhZTNmYzM5' // Reemplaza con tu API Key de OneSignal
+        },
+        body: JSON.stringify(notificationData)
+    })
+    .then(response => response.json())
+    .then(data => console.log('Notificación enviada:', data))
+    .catch(error => console.error('Error al enviar notificación:', error));
+}
+
+// Inicialización cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', () => {
+    setupOneSignal();
+});
+
+    </script>
+</body>
+</html>

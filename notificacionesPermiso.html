@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activar Notificaciones</title>
+    <style>
+        .popupN {
+            position: fixed;
+            left: 50%;
+            top: 115px;
+            height: 107px;
+            transform: translate(-50%, -50%);
+            background-color: #f9f9f9;
+            padding: 20px;
+            width: 90%;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+        }
+        .popupN h2 {
+            margin: 0;
+            font-size: 20px;
+            line-height: 22px;
+        }
+        .popupN p {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+            font-size: 14px;
+            line-height: 16px;
+        }
+        
+        .popupN button {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+            margin-top: 10px;
+            padding: 0px 15px;
+            cursor: pointer;
+            background-color: #ee2d07;
+            border-radius: 50px;
+        }
+    </style>
+    <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
+</head>
+<body>
+    <div class="popupN" id="notificationPopup">
+        <h2>Activar Notificaciones</h2>
+        <p>Activa las notificaciones para continuar</p>
+        <button id="activateButton">Activar</button>
+        <button id="cancelButton" style="background-color: #ee2d074a;">Cancelar</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const popupN = document.getElementById('notificationPopup');
+            const activateButton = document.getElementById('activateButton');
+            const cancelButton = document.getElementById('cancelButton');
+
+            // Inicializar OneSignal
+            window.OneSignal = window.OneSignal || [];
+            OneSignal.push(function() {
+                OneSignal.init({
+                    appId: "TU_APP_ID_DE_ONESIGNAL",
+                });
+            });
+
+            // Mostrar la ventana emergente después de 3 segundos
+            setTimeout(() => {
+                popupN.style.display = 'block';
+            }, 3000);
+
+            activateButton.addEventListener('click', function() {
+                OneSignal.push(function() {
+                    OneSignal.showSlidedownPrompt().then(function(result) {
+                        if (result) {
+                            console.log('El usuario aceptó las notificaciones');
+                            OneSignal.getUserId().then(function(userId) {
+                                if(userId) {
+                                    localStorage.setItem('oneSignalUserId', userId);
+                                    console.log('OneSignal User ID:', userId);
+                                    // Aquí puedes enviar una notificación de bienvenida si lo deseas
+                                    enviarNotificacion("¡Bienvenido! Has activado las notificaciones.");
+                                }
+                            });
+                        } else {
+                            console.log('El usuario rechazó las notificaciones');
+                        }
+                        popupN.style.display = 'none';
+                    });
+                });
+            });
+
+            cancelButton.addEventListener('click', function() {
+                popupN.style.display = 'none';
+            });
+
+            function enviarNotificacion(mensaje) {
+                let userId = localStorage.getItem('oneSignalUserId');
+                if(userId) {
+                    var notificationData = { 
+                        app_id: "00474ac9-e9b4-4b40-af43-7a2a438d5313",
+                        contents: {"en": mensaje},
+                        include_player_ids: [userId]
+                    };
+                    
+                    OneSignal.postNotification(notificationData,
+                        function(successResponse) {
+                            console.log("Notificación enviada con éxito:", successResponse);
+                        },
+                        function(failedResponse) {
+                            console.log("Error al enviar la notificación:", failedResponse);
+                        }
+                    );
+                } else {
+                    console.log("No se ha encontrado un ID de usuario");
+                }
+            }
+        });
+    </script>
+</body>
+</html>

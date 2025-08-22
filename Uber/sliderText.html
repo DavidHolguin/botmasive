@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        /* Estilos para el contenedor del slider */
+        .slider-container {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Estilos para los párrafos de texto */
+        .slider-content {
+            display: flex;
+            animation: slide 15s infinite; /* Cambia el valor para ajustar la duración de cada párrafo */
+        }
+
+        /* Animación para desplazar los párrafos */
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-100%);
+            }
+            50% {
+                transform: translateX(-200%);
+            }
+            75% {
+                transform: translateX(-300%);
+            }
+            100% {
+                transform: translateX(-400%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slider-container">
+        <div class="slider-content">
+            <p>Obsolete codes will have no margin for fraudulent Activation, get a unique code to activate correctly.</p>
+            <p>Recycled codes will not activate correctly.</p>
+            <p>Make sure you read, understand, and execute all the terms and conditions of the instructions in each dash.</p>
+            <p>Keep moving; if we detect that your GPS is still, we will go to sleep.</p>
+            <p>Your data is automatically shared with our server. Thank you for connecting with the masive team. Good dash! 😊</p>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript para controlar el bucle infinito
+        const sliderContent = document.querySelector('.slider-content');
+        const paragraphs = document.querySelectorAll('.slider-content p');
+        const paragraphWidth = paragraphs[0].clientWidth;
+
+        // Ajusta el ancho del contenedor para que se adapte a todos los párrafos
+        sliderContent.style.width = `${paragraphWidth * paragraphs.length}px`;
+    </script>
+</body>
+</html>

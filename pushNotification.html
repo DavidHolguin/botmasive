@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .notification {
+                position: fixed;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #22323f;
+                color: white;
+                width: 95%;
+                height: 140px;
+                border-radius: 18px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease-in-out;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+            }
+
+            .notification-content {
+                display: flex;
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .flight-info {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+       
+                flex-direction: column;
+            }
+
+            .airline {
+                font-weight: bold;
+           
+            }
+
+            .route {
+                display: flex;
+                font-size: 14px;
+                flex-direction: column;
+                line-height: 16px;
+            }
+
+            .departure {
+                color: #4cd964;
+            }
+
+            .gate-info {
+                background-color: #0c2030;
+                color: #f8ac39;
+                padding: 15px;
+                border-radius: 0px 0px 18px 18px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: relative;
+                bottom: 0px;
+                font-size: 17px;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+                font-weight: 500;
+                line-height: 19px;
+             }
+
+            .gate {
+                font-weight: bold;
+                background-color: #4cd964;
+                color: #0c2030;
+                width: 124px;
+                font-size: 13px;
+                padding: 4px 11px;
+                border-radius: 50px;
+                line-height: 16px;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .hidden {
+            opacity: 0;
+            transform: translateX(-50%) translateY(-20px);
+            pointer-events: none;
+            }
+            .flight-infoTitle {
+                display: flex;
+                width: 100%;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+                justify-content: space-between;
+
+                
+            }
+            .containtCoordenadas {
+                display: flex;
+                flex-direction: column;
+                font-size: 14px;
+                align-items: flex-end;
+                line-height: 16px;
+            }
+            .botoneraPush {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 20px;
+                position: fixed;
+                bottom: 20px;
+            }
+            .iconActive {
+                
+                background-color: #0c2030;
+                border-radius: 50px;
+                width: 20px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: inset 0 1px 2px 0 rgba(60, 64, 67, .3), inset 0 2px 6px 2px rgba(60, 64, 67, .15);
+                transform-origin: center center; /* Añade esta línea */
+            
+            }
+            @keyframes spin {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .iconActive svg {
+                    animation: spin var(--spin-duration, 2s) linear infinite;
+                }
+            .speed-controls {
+                display: flex;
+                gap: 5px;
+                margin-left: 10px;
+            }
+
+            .speed-button {
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                border: none;
+                background-color: #4cd964;
+                color: #0c2030;
+                font-weight: bold;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 16px;
+                line-height: 18px;
+                padding: 0;
+            }
+
+            .speed-button:hover {
+                background-color: #3ab350;
+            }
+            .moventMenu {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+                flex-direction: row-reverse;
+            }
+            .contadorVelocidad {
+                font-size: 18px;
+                font-weight: bold;
+                color: #4cd964;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #velocidad {
+                display: inline-block;
+                min-width: 50px;
+                text-align: right;
+                transition: all 0.3s ease;
+            }
+
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+                100% { transform: scale(1); }
+            }
+
+            .velocidad-change {
+                animation: pulse 0.5s ease-in-out;
+            }
+            .calaveraPush {
+                
+                background-color: #0c2030;
+                color: #4cd964;
+                box-shadow: inset 0 1px 2px 0 rgba(60, 64, 67, .3), inset 0 2px 6px 2px rgba(60, 64, 67, .15);
+                border-radius: 50px;
+                display: flex;
+                border: #4cd964 solid 1px;
+                justify-content: center;
+                width: 27px;
+                height: 27px;
+                font-size: 14px;
+                line-height: 16px;
+                margin: 0px !important;
+                padding: 0px;
+                align-items: center;
+        
+            }
+            .versionPush{
+                background-color: #0c2030;
+                color: #4cd964;
+                box-shadow: inset 0 1px 2px 0 rgba(60, 64, 67, .3), inset 0 2px 6px 2px rgba(60, 64, 67, .15);
+               
+                padding: 5px 11px;
+                border-radius: 50px;
+                line-height: 16px;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif !important;
+                display: flex;
+                align-items: center;
+                font-weight: 700;
+                justify-content: center;
+            }
+            .headerPush {
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+            }
+            .logoCalabera {
+                display: flex;
+                gap: 5px;
+            }
+    </style>
+    </head>
+    <body>
+        <div id="notification" class="notification hidden">
+            <div class="notification-content">
+            <div class="flight-info">
+                <div class="headerPush">
+                    <div class="logoCalabera">
+                        <span class="calaveraPush">💀</span>
+                        <span class="airline"> BOT.MASIVE.TEAM</span>
+                    </div>
+                    
+                    <span class="versionPush">1.4.6</span>
+                </div>
+                
+                <div class="flight-infoTitle">
+                    <div class="route">
+                        <span class="arrival">0.00 miles</span>
+                        <span class="departure">00:00:00</span>
+                    </div>
+
+                    <div class="contadorVelocidad">
+                        <span id="velocidad">0.0</span> mph 
+                    </div>
+
+                    <div class="containtCoordenadas">
+                        <div class="status">Lat: 40.71° N</div>
+                        <div class="status">Lon: 74.00° W</div>
+                    </div>
+                </div>
+            </div>
+            </div>
+            <div class="gate-info">
+                <span id="codigoUser"></span>
+                <div class="moventMenu">
+                    <span class="gate">
+                    
+                        <span class="iconActive">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="13" fill="none" viewBox="0 0 10 13">
+                                <path fill="#4CD964" d="M6.692 2.604a.615.615 0 0 0 0-.875L5.129.18a.63.63 0 0 0-.884 0 .615.615 0 0 0 0 .876l.502.497C2.103 1.684 0 3.849 0 6.5c0 1.187.422 2.278 1.126 3.131a.63.63 0 0 0 .88.088.615.615 0 0 0 .088-.871A3.675 3.675 0 0 1 1.25 6.5c0-1.962 1.536-3.569 3.482-3.705l-.487.482a.615.615 0 0 0 0 .875.63.63 0 0 0 .884 0l1.563-1.548Zm1.051.464a.615.615 0 0 0-.023.875A3.68 3.68 0 0 1 8.75 6.5c0 1.962-1.536 3.569-3.482 3.705l.487-.482a.615.615 0 0 0 0-.875.63.63 0 0 0-.884 0l-1.563 1.548a.615.615 0 0 0 0 .875l1.563 1.548a.63.63 0 0 0 .884 0 .615.615 0 0 0 0-.876l-.502-.497C7.897 11.316 10 9.151 10 6.5a4.92 4.92 0 0 0-1.373-3.41.63.63 0 0 0-.884-.022Z"/>
+                            </svg>
+                            
+                        </span>
+                        MOVEMENT
+                    </span>
+                    <div class="speed-controls">
+                        <button class="speed-button" id="increase-speed">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 14 14">
+                                <path fill="#0C2030" d="M4.2 6.3a.7.7 0 1 0 0 1.4h5.6a.7.7 0 1 0 0-1.4H4.2ZM7 0a7 7 0 1 0 0 14A7 7 0 0 0 7 0ZM1.4 7a5.6 5.6 0 1 1 11.2 0A5.6 5.6 0 0 1 1.4 7Z"/>
+                            </svg>    
+                        </button>
+                        <button class="speed-button" id="decrease-speed">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 14 14">
+                                <path fill="#0C2030" d="M7 3.5c.322 0 .583.261.583.583v2.334h2.334a.583.583 0 0 1 0 1.166H7.583v2.334a.583.583 0 0 1-1.166 0V7.583H4.083a.583.583 0 1 1 0-1.166h2.334V4.083c0-.322.26-.583.583-.583ZM0 7a7 7 0 1 1 14 0A7 7 0 0 1 0 7Zm7-5.833a5.833 5.833 0 1 0 0 11.666A5.833 5.833 0 0 0 7 1.167Z"/>
+                            </svg>
+                        </button>
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        <div class="botoneraPush">
+            <button class="buttonActivate" id="buttonActivate">ACTIVATE NOW</button>
+            <button id="buttonStop">STOP NOW</button>
+        </div>
+
+        <script>
+            const buttonActivate = document.getElementById('buttonActivate');
+            const buttonStop = document.getElementById('buttonStop');
+            const notification = document.getElementById('notification');
+            const departureElement = document.querySelector('.departure');
+            const arrivalElement = document.querySelector('.arrival');
+            const decreaseSpeedBtn = document.getElementById('decrease-speed');
+            const increaseSpeedBtn = document.getElementById('increase-speed');
+            const iconActiveSvg = document.querySelector('.iconActive svg');
+            const velocidadElement = document.getElementById('velocidad');
+
+            let startTime;
+            let timerInterval;
+            let distanceInterval;
+            let distance = 0;
+            let lastUpdateTime;
+            let currentSpeedIndex = 1; // Índice inicial (velocidad media)
+
+            const speeds = [3, 2, 1]; // Duración de las rotaciones del spinner en segundos
+            const speedMph = [25, 35, 45]; // Velocidades en mph correspondientes a cada velocidad del spinner
+
+            function updateVelocidad() {
+                velocidadElement.textContent = speedMph[currentSpeedIndex].toFixed(2);
+            }
+
+            function updateTimer() {
+                const currentTime = new Date().getTime();
+                const elapsedTime = currentTime - startTime;
+
+                const hours = Math.floor(elapsedTime / 3600000).toString().padStart(2, '0');
+                const minutes = Math.floor((elapsedTime % 3600000) / 60000).toString().padStart(2, '0');
+                const seconds = Math.floor((elapsedTime % 60000) / 1000).toString().padStart(2, '0');
+                const milliseconds = (elapsedTime % 1000).toString().padStart(3, '0');
+
+                departureElement.textContent = `${hours}:${minutes}:${seconds}.${milliseconds}`;
+            }
+
+            function updateDistance() {
+                const now = Date.now();
+                if (lastUpdateTime) {
+                    const elapsed = (now - lastUpdateTime) / 3600000; // Convertir a horas
+                    distance += speedMph[currentSpeedIndex] * elapsed;
+                    arrivalElement.textContent = `${distance.toFixed(2)} miles`;
+                }
+                lastUpdateTime = now;
+            }
+
+            function startTimer() {
+                startTime = new Date().getTime();
+                timerInterval = setInterval(updateTimer, 10);
+            }
+
+            function stopTimer() {
+                clearInterval(timerInterval);
+                departureElement.textContent = '00:00:00.000';
+            }
+
+            function startDistanceCalculation() {
+                lastUpdateTime = Date.now();
+                distanceInterval = setInterval(updateDistance, 100); // Actualizar cada 100ms
+            }
+
+            function stopDistanceCalculation() {
+                clearInterval(distanceInterval);
+                distance = 0;
+                arrivalElement.textContent = '0.00 miles';
+                lastUpdateTime = null;
+            }
+
+            function updateSpeed() {
+                iconActiveSvg.style.setProperty('--spin-duration', `${speeds[currentSpeedIndex]}s`);
+                updateVelocidad();
+            }
+
+            buttonActivate.addEventListener('click', () => {
+                notification.classList.remove('hidden');
+                startTimer();
+                startDistanceCalculation();
+            });
+
+            buttonStop.addEventListener('click', () => {
+                notification.classList.add('hidden');
+                stopTimer();
+                stopDistanceCalculation();
+            });
+
+            decreaseSpeedBtn.addEventListener('click', () => {
+                if (currentSpeedIndex < speeds.length - 1) {
+                    currentSpeedIndex++;
+                    updateSpeed();
+                }
+            });
+
+            increaseSpeedBtn.addEventListener('click', () => {
+                if (currentSpeedIndex > 0) {
+                    currentSpeedIndex--;
+                    updateSpeed();
+                }
+            });
+            // Add this function after the existing function declarations
+            function updateUserCode() {
+                const userCodeElement = document.getElementById('codigoUser');
+                const userCode = localStorage.getItem('userCode') || '169TNA-D9I09L'; // Default code if not found
+                userCodeElement.textContent = userCode;
+            }
+
+            // Modify the buttonActivate event listener
+            buttonActivate.addEventListener('click', () => {
+                notification.classList.remove('hidden');
+                startTimer();
+                startDistanceCalculation();
+                updateUserCode(); // Add this line
+            });
+
+            // Also update the code when the page loads
+            document.addEventListener('DOMContentLoaded', updateUserCode);
+
+            // Inicializar la velocidad
+            updateSpeed();
+        </script>
+    </body>
+    </html>

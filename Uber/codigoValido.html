@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>Bot Masive</title>
+    
+
+
+   
+      
+    <style>
+        
+        .headerApp {
+            display: flex;
+            height:35px;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.1) !important;
+            font-family: "Poppins", sans-serif;
+        } 
+        .bodyApp {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: "Poppins", sans-serif;
+            background-color: #fff;
+            justify-content: flex-end;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+       
+        .loaderActivate{
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        .inputApp input {
+            border: solid 1px #5555;
+            padding: 11px;
+            border-radius: 50px;
+            display: flex;
+            text-align: center;
+            justify-content: center;
+            margin-bottom: 5px;
+        }
+        .loaderActivate button {
+            background-color: #666666;
+            color: #fff;
+            border: none;
+            padding: 6px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 80%;
+            margin-top: 40px;
+        }
+        
+        #footer-bottom {
+            box-shadow: inset 0 10px 10px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        #wifi-loader {
+          --background: #ff3008;
+          --front-color: #ff3008;
+          --back-color: #ff300890;
+          --text-color: #ff300890;
+          width: 64px;
+          height: 64px;
+          border-radius: 50px;
+          position: relative;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 100%;
+          margin-bottom: 20px;
+
+        }
+
+        #wifi-loader svg {
+          position: absolute;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        #wifi-loader svg circle {
+          position: absolute;
+          fill: none;
+          stroke-width: 6px;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          transform: rotate(-100deg);
+          transform-origin: center;
+        }
+
+        #wifi-loader svg circle.back {
+          stroke: var(--back-color);
+        }
+
+        #wifi-loader svg circle.front {
+          stroke: var(--front-color);
+        }
+
+        #wifi-loader svg.circle-outer {
+          height: 86px;
+          width: 86px;
+        }
+
+        #wifi-loader svg.circle-outer circle {
+          stroke-dasharray: 62.75 188.25;
+        }
+
+        #wifi-loader svg.circle-outer circle.back {
+          animation: circle-outer135 1.8s ease infinite 0.3s;
+        }
+
+        #wifi-loader svg.circle-outer circle.front {
+          animation: circle-outer135 1.8s ease infinite 0.15s;
+        }
+
+        #wifi-loader svg.circle-middle {
+          height: 60px;
+          width: 60px;
+        }
+
+        #wifi-loader svg.circle-middle circle {
+          stroke-dasharray: 42.5 127.5;
+        }
+
+        #wifi-loader svg.circle-middle circle.back {
+          animation: circle-middle6123 1.8s ease infinite 0.25s;
+        }
+
+        #wifi-loader svg.circle-middle circle.front {
+          animation: circle-middle6123 1.8s ease infinite 0.1s;
+        }
+
+        #wifi-loader svg.circle-inner {
+          height: 34px;
+          width: 34px;
+        }
+
+        #wifi-loader svg.circle-inner circle {
+          stroke-dasharray: 22 66;
+        }
+
+        #wifi-loader svg.circle-inner circle.back {
+          animation: circle-inner162 1.8s ease infinite 0.2s;
+        }
+
+        #wifi-loader svg.circle-inner circle.front {
+          animation: circle-inner162 1.8s ease infinite 0.05s;
+        }
+
+        #wifi-loader .text {
+          position: absolute;
+          bottom: -40px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          line-height: 16px;
+          font-weight: 500;
+          font-size: 14px;
+          letter-spacing: 0.2px;
+        }
+
+        #wifi-loader .text::before,
+        #wifi-loader .text::after {
+          content: attr(data-text);
+        }
+
+        #wifi-loader .text::before {
+          color: var(--text-color);
+        }
+
+        #wifi-loader .text::after {
+          color: var(--front-color);
+          animation: text-animation76 3.6s ease infinite;
+          position: absolute;
+          left: 0;
+        }
+
+        @keyframes circle-outer135 {
+          0% {
+            stroke-dashoffset: 25;
+          }
+
+          25% {
+            stroke-dashoffset: 0;
+          }
+
+          65% {
+            stroke-dashoffset: 301;
+          }
+
+          80% {
+            stroke-dashoffset: 276;
+          }
+
+          100% {
+            stroke-dashoffset: 276;
+          }
+        }
+
+        @keyframes circle-middle6123 {
+          0% {
+            stroke-dashoffset: 17;
+          }
+
+          25% {
+            stroke-dashoffset: 0;
+          }
+
+          65% {
+            stroke-dashoffset: 204;
+          }
+
+          80% {
+            stroke-dashoffset: 187;
+          }
+
+          100% {
+            stroke-dashoffset: 187;
+          }
+        }
+
+        @keyframes circle-inner162 {
+          0% {
+            stroke-dashoffset: 9;
+          }
+
+          25% {
+            stroke-dashoffset: 0;
+          }
+
+          65% {
+            stroke-dashoffset: 106;
+          }
+
+          80% {
+            stroke-dashoffset: 97;
+          }
+
+          100% {
+            stroke-dashoffset: 97;
+          }
+        }
+
+        @keyframes text-animation76 {
+          0% {
+            clip-path: inset(0 100% 0 0);
+          }
+
+          50% {
+            clip-path: inset(0);
+          }
+
+          100% {
+            clip-path: inset(0 0 0 100%);
+          }
+        }
+
+            
+            .inputApp p {
+                font-size: 15px;
+            }
+            .contentActivateButton {
+                display: flex;
+                flex-direction: column;
+                width: 80%;
+                padding: 0px 25px;
+            }
+
+            .button {
+            width: 110px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            background-color: #ff3008;
+            border-radius: 30px;
+            color: rgb(255, 255, 255);
+            font-weight: 600;
+            border: none;
+            position: relative;
+            cursor: pointer;
+            transition-duration: .2s;
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.116);
+            padding-left: 8px;
+            transition-duration: .5s;
+          }
+
+          .svgIcon {
+            height: 25px;
+            transition-duration: 1.5s;
+          }
+
+          .bell path {
+            fill: rgb(19, 19, 19);
+          }
+
+          .button:hover {
+            background-color: #ff3008;
+            transition-duration: .5s;
+          }
+
+          .button:active {
+            transform: scale(0.97);
+            transition-duration: .2s;
+          }
+
+          .button:hover .svgIcon {
+            transform: rotate(250deg);
+            transition-duration: 1.5s;
+          }
+
+          .btn-shine {
+                
+            position: absolute;
+            
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 12px 48px;
+            color: #fff;
+            background: linear-gradient(to right, #9f9f9f 0, #fff 10%, #868686 20%);
+            background-position: 0;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s infinite linear;
+            animation-fill-mode: forwards;
+            -webkit-text-size-adjust: none;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+
+            white-space: nowrap;
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+          }
+
+          @-moz-keyframes shine {
+            0% {
+              background-position: 0;
+            }
+            60% {
+              background-position: 180px;
+            }
+            100% {
+              background-position: 180px;
+            }
+          }
+          @-webkit-keyframes shine {
+            0% {
+              background-position: 0;
+            }
+            60% {
+              background-position: 180px;
+            }
+            100% {
+              background-position: 180px;
+            }
+          }
+          @-o-keyframes shine {
+            0% {
+              background-position: 0;
+            }
+            60% {
+              background-position: 180px;
+            }
+            100% {
+              background-position: 180px;
+            }
+          }
+          @keyframes shine {
+            0% {
+              background-position: 0;
+            }
+            60% {
+              background-position: 180px;
+            }
+            100% {
+              background-position: 180px;
+            }
+          }
+          
+          .buttonActivate {
+            background-color: #ff3008;
+            color: #fff;
+            border: none;
+            padding: 6px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            width: 100%;
+            line-height: 40px;
+        }
+        .inputAppActivateCode {
+          border: solid 1px #ff3008;
+          padding: 20px;
+          border-radius: 50px;
+          display: flex;
+          text-align: center;
+          justify-content: center;
+          box-shadow: inset 0 10px 10px rgba(0, 0, 0, 0.1) !important;
+          margin-bottom: 8px;
+          background-color: #fff;
+          width: 100%;
+          
+        }
+        .loaderActivate,
+        .contentActivateButton {
+            display: flex; 
+            width: 100%;
+            align-items: center;
+        }
+
+        .loaderActivate {
+            display: none; /* Ocultar loaderActivate por defecto */
+        }
+        .checkboxContent{
+          display: flex;
+          width: 100%;
+          align-items: center;
+          justify-content: center;
+          gap: 7px;
+        }
+        /* To hide the checkbox */
+        #checkboxInput {
+          display: none;
+        }
+
+        .toggleSwitch {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          width: 50px;
+          height: 30px;
+          background-color: rgb(82, 82, 82);
+          border-radius: 20px;
+          cursor: pointer;
+          transition-duration: .2s;
+        }
+
+        .toggleSwitch::after {
+          content: "";
+          position: absolute;
+          height: 20px;
+          width: 20px;
+          left: 5px;
+          background-color: transparent;
+          border-radius: 50%;
+          transition-duration: .2s;
+          box-shadow: 5px 2px 7px rgba(8, 8, 8, 0.26);
+          border: 5px solid white;
+
+        }
+
+        #checkboxInput:checked+.toggleSwitch::after {
+          transform: translateX(100%);
+          transition-duration: .2s;
+          background-color: white;
+        }
+        /* Switch background change */
+        #checkboxInput:checked+.toggleSwitch {
+          background-color:#ff3008;
+          transition-duration: .2s;
+        }
+        .checkboxContent p {
+          margin: 0%;
+          padding: 0%;
+          color:#ff3008 ;
+          font-weight: 600;
+          font-size: 16px;
+        }
+        .buttonForm{
+          background-color: #ff3008 !important;
+            color: #fff !important;
+            border: none !important;
+            padding: 10px !important;
+            border-radius: 50px;
+            font-size: 16px !important;
+            font-weight: 600 !important;
+            margin-bottom: 15px !important;
+            width: 100% !important;
+            letter-spacing:0px !important;
+            margin-bottom: 10px !important;
+            line-height: 26px !important;
+        } 
+        .inputVerificator {
+          border-radius: 50px !important;
+          padding: 10px !important;
+          display: flex;
+          justify-content: center;
+          text-align: center;
+          border: #ff3008 solid 1px;
+          font-size: 14px;
+          box-shadow: inset 0 10px 10px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+
+      
+     
+    
+
+
+
+
+
+            
+            
+    </style>
+</head>
+<body>
+    
+    <section class="bodyApp">
+
+      
+
+          
+        
+            <div class="loaderActivate">
+            
+              <div id="wifi-loader">
+                <svg viewBox="0 0 86 86" class="circle-outer">
+                  <circle r="40" cy="43" cx="43" class="back"></circle>
+                  <circle r="40" cy="43" cx="43" class="front"></circle>
+                  <circle r="40" cy="43" cx="43" class="new"></circle>
+                </svg>
+                <svg viewBox="0 0 60 60" class="circle-middle">
+                  <circle r="27" cy="30" cx="30" class="back"></circle>
+                  <circle r="27" cy="30" cx="30" class="front"></circle>
+                </svg>
+                <svg viewBox="0 0 34 34" class="circle-inner">
+                  <circle r="14" cy="17" cx="17" class="back"></circle>
+                  <circle r="14" cy="17" cx="17" class="front"></circle>
+                </svg>
+                <div data-text="Catching Orders ..." class="text"></div>
+              </div>
+    
+              <button id="buttonStop">STOP NOW</button>
+              <p style="padding: 0px; margin-bottom: 10px;">There are new orders, keep moving...</p>
+    
+              <div class="checkboxContent">
+                <input type="checkbox" id="checkboxInput">
+                <label for="checkboxInput" class="toggleSwitch">
+                </label>
+                <p>Re-sync / Boost</p>
+              </div>
+    
+            </div>  
+    
+    
+            <div class="contentActivateButton">
+      
+                <div class="inputAppActivateCode">
+                  <p class="btn-shine"><span id="codeOutput"></span> </p>
+                </div>
+      
+                <button class="buttonActivate" id="buttonActivate">ACTIVATE NOW</button>
+            </div>
+
+        
+        
+
+        
+        
+        
+
+    </section>
+
+    
+    <audio id="activateSound" src="https://uber.botmasive.com/wp-content/uploads/2024/08/WhatsApp-Video-2024-08-11-at-8.06.51-PM.mp3"></audio>
+    <audio id="stopSound" src="https://uber.botmasive.com/wp-content/uploads/2024/08/WhatsApp-Video-2024-08-11-at-8.06.51-PM.mp3"></audio>
+
+    
+
+    
+
+    <script>
+
+      const queryString = window.location.search;
+      const urlParams = new URLSearchParams(queryString);
+      const userCode = urlParams.get('codigo');
+
+      if (userCode) {
+        localStorage.setItem('userCode', userCode);
+        const baseUrl = window.location.href.split('?')[0];
+        history.replaceState({}, document.title, baseUrl);
+      }
+      const Code = localStorage.getItem("userCode");
+      document.getElementById("codeOutput").innerText = Code;
+      
+
+      
+
+      document.addEventListener("DOMContentLoaded", function() {
+    const loaderActivate = document.querySelector('.loaderActivate');
+    const contentActivateButton = document.querySelector('.contentActivateButton');
+    const buttonActivate = document.getElementById('buttonActivate');
+    const buttonStop = document.getElementById('buttonStop');
+    const activateSound = document.getElementById('activateSound');
+    const stopSound = document.getElementById('stopSound');
+
+    loaderActivate.style.display = 'none';
+
+    function showLoaderActivate() {
+        loaderActivate.style.display = 'flex';
+        contentActivateButton.style.display = 'none';
+        activateSound.play();
+    }
+
+    function showContentActivateButton() {
+        loaderActivate.style.display = 'none';
+        contentActivateButton.style.display = 'flex';
+        stopSound.play();
+    }
+
+    buttonActivate.addEventListener('click', function() {
+        showLoaderActivate();
+    });
+
+    buttonStop.addEventListener('click', function() {
+        showContentActivateButton();
+    });
+});
+  </script>
+
+   
+
+
+      
+
+
+
+
+</body>
+</html>

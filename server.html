@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Status Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff3008;
+            --secondary-color: #ffd6ce;
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --item-bg: #f0f0f0;
+            --shadow-color: rgba(0,0,0,0.1);
+            --success-icon: #ff3008;
+            --footer-text: #ffffff;
+            --footer-bg: #ff3008;
+            --pulse-color: rgba(255, 48, 8, 0.7);
+            --inactive-bg: #cccccc;
+            --inactive-text: #666666;
+            --highlight-color: #ff4d4d;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #ff4d4d;
+            --secondary-color: #4a1c18;
+            --bg-color: #121212;
+            --text-color: #f0f0f0;
+            --card-bg: #1e1e1e;
+            --item-bg: #2a2a2a;
+            --shadow-color: rgba(0,0,0,0.4);
+            --success-icon: #ff4d4d;
+            --footer-text: #f0f0f0;
+            --footer-bg: #2a2a2a;
+            --pulse-color: rgba(255, 77, 77, 0.7);
+            --inactive-bg: #3a3a3a;
+            --inactive-text: #a0a0a0;
+            --highlight-color: #ff6b6b;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            padding: 0px !important;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        
+        .status-container {
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 25px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px var(--shadow-color);
+        }
+        
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .status-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0px;
+            background: linear-gradient(to right, var(--primary-color), var(--highlight-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .refresh-button {
+            background: none;
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            padding: 12px 20px;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .refresh-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transition: 0.4s;
+        }
+
+        .refresh-button:hover::before {
+            left: 100%;
+        }
+        
+        .refresh-button svg {
+            margin-right: 8px;
+        }
+        
+        .refresh-button.active {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 48, 8, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .refresh-button.active:active {
+            transform: translateY(0px);
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            background-color: var(--item-bg);
+            border-radius: 50px;
+            box-shadow: 0 4px 10px var(--shadow-color);
+            transition: all 0.5s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-item::before {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            border-radius: 50px;
+            z-index: 1;
+            opacity: 0;
+            transition: width 1.5s ease, opacity 0.2s ease;
+        }
+        
+        .status-item.success::before {
+            width: 100%;
+            opacity: 1;
+        }
+        
+        .status-item.success {
+            transform: scale(1.03);
+            box-shadow: 0 8px 15px rgba(255, 48, 8, 0.2);
+        }
+        
+        .status-label {
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+            z-index: 2;
+            transition: color 0.3s ease;
+        }
+        
+        .status-item.success .status-label {
+            color: white;
+        }
+
+        .status-details {
+            font-size: 14px;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            color: var(--inactive-text);
+            position: relative;
+            z-index: 2;
+        }
+
+        .status-item.success .status-details {
+            opacity: 1;
+            max-height: 50px;
+            margin-top: 5px;
+            color: white;
+        }
+        
+        .status-indicator {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--inactive-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .status-indicator::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: var(--pulse-color);
+            opacity: 0;
+            transform: scale(1);
+            animation: none;
+        }
+        
+        .status-indicator.loading {
+            background-color: var(--inactive-bg);
+            animation: rotate 1s infinite linear;
+        }
+
+        .status-indicator.loading::after {
+            animation: pulse 1.5s infinite;
+        }
+        
+        .status-indicator.success {
+            background-color: white;
+            transform: scale(1.1);
+        }
+        
+        .status-indicator svg {
+            width: 16px;
+            height: 16px;
+            display: none;
+        }
+        
+        .status-indicator.success svg {
+            display: block;
+            stroke: var(--success-icon);
+            animation: pop 0.5s forwards;
+        }
+        
+        .status-footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: var(--inactive-text);
+            text-align: center;
+        }
+        
+        .status-footer p:last-child {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 0; transform: scale(2); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .footerServer {
+            display: flex;
+            background-color: var(--footer-bg);
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 90px;
+            padding: 20px;
+            box-shadow: inset 0 10px 15px rgba(0, 0, 0, 0.15) !important;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            color: var(--footer-text) !important;
+            z-index: 10;
+        }
+        
+        .footerServer1 {
+            display: flex;
+            position: fixed;
+            bottom: 7px;
+            width: 100%;
+            padding: 20px 20px 73px 20px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 16px;
+            flex-direction: column;
+            line-height: 18px;
+            color: var(--footer-text);
+            font-family: "Poppins", sans-serif !important;
+            font-weight: 500;
+            z-index: 11;
+        }
+        
+        .footerServer p {
+            color: var(--footer-text) !important;
+            font-size: 16px !important;
+            line-height: 18px !important;
+            font-weight: 500 !important;
+            margin: 0px !important;
+            font-family: "Poppins", sans-serif !important;  
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logoServer {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            padding: 20px auto;
+            margin-bottom: 10px;
+        }
+        
+        .logoServer img {
+            width: 80px;
+            margin-bottom: 15px;
+            margin-top: 20px;
+            filter: drop-shadow(0px 5px 5px rgba(0, 0, 0, 0.2));
+            transition: transform 0.3s ease;
+        }
+
+        .logoServer img:hover {
+            transform: scale(1.05);
+        }
+        
+        .logoServer h2 {
+            font-size: 22px;
+            line-height: 24px;
+            margin: 0px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+        
+        .logoServer p {
+            font-size: 17px;
+            line-height: 19px;
+            margin: 0px;
+            font-weight: 500;
+            color: var(--inactive-text);
+        }
+
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        
+        .theme-switch {
+            display: inline-block;
+            height: 24px;
+            position: relative;
+            width: 48px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--inactive-bg);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: white;
+            bottom: 4px;
+            content: "";
+            height: 16px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 16px;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        .slider-icons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5px;
+            align-items: center;
+            height: 100%;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .status-item-wrapper {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .status-count {
+            position: absolute;
+            top: -8px;
+            left: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            z-index: 3;
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider">
+                <div class="slider-icons">
+                    <span>🌙</span>
+                    <span>🔆</span>
+                </div>
+            </div>
+        </label>
+    </div>
+
+    <div class="logoServer">
+        <img src="https://uber.botmasive.com/wp-content/uploads/2024/05/x.png" alt="">
+        <h2>Server Monitor</h2>
+        <p>Verificación en tiempo real</p>
+    </div>
+    
+    <div id="server-status-checker" class="status-container">
+        <div class="status-header">
+            <h2 class="status-title">Estado del Servidor</h2>
+        </div>
+        
+        <div class="status-item-wrapper">
+            <div class="status-count">1</div>
+            <div id="server-status" class="status-item">
+                <div>
+                    <span class="status-label">ESTADO DEL SERVIDOR</span>
+                    <div class="status-details">Conexión estable • Ping: <span id="ping-value">--</span> ms</div>
+                </div>
+                <div class="status-indicator">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status-item-wrapper">
+            <div class="status-count">2</div>
+            <div id="postal-area" class="status-item">
+                <div>
+                    <span class="status-label">ÁREA POSTAL</span>
+                    <div class="status-details">Región verificada • <span id="area-value">--</span></div>
+                </div>
+                <div class="status-indicator">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status-item-wrapper">
+            <div class="status-count">3</div>
+            <div id="vin-users" class="status-item">
+                <div>
+                    <span class="status-label">USUARIOS VIN</span>
+                    <div class="status-details">Usuarios activos • <span id="users-value">--</span></div>
+                </div>
+                <div class="status-indicator">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status-header">
+            <button id="refresh-button" class="refresh-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/>
+                </svg>
+                Verificar
+            </button>
+        </div>
+    </div>
+    
+    <div class="status-footer">
+        <div class="footerServer1">
+            <p>Recuerda leer las pautas iniciales para comenzar correctamente</p>
+        </div>
+        
+        <div class="footerServer">
+            <p>La verificación de sincronización es individual, escribe a un partner para más información</p>
+        </div>
+    </div>
+    
+    <audio id="button-sound" src="https://uber.botmasive.com/wp-content/uploads/2024/08/WhatsApp-Video-2024-08-11-at-8.06.51-PM.mp3" preload="auto"></audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme Switcher
+            const toggleSwitch = document.querySelector('#checkbox');
+            const currentTheme = localStorage.getItem('theme');
+
+            if (currentTheme) {
+                document.documentElement.setAttribute('data-theme', currentTheme);
+                if (currentTheme === 'dark') {
+                    toggleSwitch.checked = true;
+                }
+            } else {
+                // Check system preference
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    toggleSwitch.checked = true;
+                    localStorage.setItem('theme', 'dark');
+                }
+            }
+
+            function switchTheme(e) {
+                if (e.target.checked) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                }
+            }
+
+            toggleSwitch.addEventListener('change', switchTheme, false);
+
+            // Status Checking Logic
+            const refreshButton = document.getElementById('refresh-button');
+            const statusItems = ['server-status', 'postal-area', 'vin-users'];
+            const pingValue = document.getElementById('ping-value');
+            const areaValue = document.getElementById('area-value');
+            const usersValue = document.getElementById('users-value');
+            let isVerifying = false;
+
+            function setStatus(id, status) {
+                const element = document.getElementById(id);
+                const indicator = element.querySelector('.status-indicator');
+                
+                if (status === 'loading') {
+                    indicator.className = 'status-indicator loading';
+                    element.classList.remove('success');
+                } else if (status === 'success') {
+                    indicator.className = 'status-indicator success';
+                    setTimeout(() => {
+                        element.classList.add('success');
+                    }, 300); // Pequeño retraso para que se note la transición
+                } else {
+                    indicator.className = 'status-indicator';
+                    element.classList.remove('success');
+                }
+                
+                // Mostrar valores simulados
+                if (status === 'success') {
+                    if (id === 'server-status') {
+                        pingValue.textContent = `${Math.floor(Math.random() * 30) + 5}`;
+                    } else if (id === 'postal-area') {
+                        const areas = ["A1", "B2", "C3", "D4", "E5"];
+                        areaValue.textContent = areas[Math.floor(Math.random() * areas.length)];
+                    } else if (id === 'vin-users') {
+                        usersValue.textContent = `${Math.floor(Math.random() * 500) + 100}`;
+                    }
+                }
+            }
+
+            function simulateVerification() {
+                if (isVerifying) return;
+                isVerifying = true;
+                refreshButton.classList.add('active');
+
+                playSound();
+
+                // Animación para cada elemento con retraso
+                statusItems.forEach((item, index) => {
+                    // Reiniciar valores durante la carga
+                    if (item === 'server-status') pingValue.textContent = '--';
+                    if (item === 'postal-area') areaValue.textContent = '--';
+                    if (item === 'vin-users') usersValue.textContent = '--';
+                    
+                    setTimeout(() => {
+                        setStatus(item, 'loading');
+                        
+                        setTimeout(() => {
+                            setStatus(item, 'success');
+                            
+                            // Verificar si es el último elemento
+                            if (index === statusItems.length - 1) {
+                                setTimeout(() => {
+                                    isVerifying = false;
+                                    refreshButton.classList.remove('active');
+                                }, 500);
+                            }
+                        }, 2500 + index * 500); // Tiempo variable para cada elemento
+                    }, index * 1000); // Retraso para comenzar cada verificación
+                });
+            }
+
+            refreshButton.addEventListener('click', simulateVerification);
+            
+            // Sound Effects
+            const sound = document.getElementById('button-sound');
+
+            function playSound() {
+                sound.currentTime = 0;
+                sound.play().catch(e => console.log('Error playing sound:', e));
+            }
+
+            // Geo Location Request
+            function solicitarUbicacion() {
+                if ("geolocation" in navigator) {
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                        var lat = position.coords.latitude;
+                        var lon = position.coords.longitude;
+                        console.log("Ubicación obtenida: " + lat + ", " + lon);
+                    }, function(error) {
+                        console.log("Error de geolocalización: " + error.code);
+                    });
+                } else {
+                    console.log("Geolocalización no disponible");
+                }
+            }
+            
+            solicitarUbicacion();
+        });
+    </script>
+</body>
+</html>
+``` 
